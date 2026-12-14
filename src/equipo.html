@@ -1,0 +1,75 @@
+<!-- title: Equipo | Ficha de un equipo de la NFL. -->
+<div id="team"></div>
+<script data-page>
+(function () {
+  const id = new URLSearchParams(location.search).get('id') || 'buf';
+  const t = NFL.team(id);
+  const el = document.getElementById('team');
+  if (!t) { el.innerHTML = '<main class="wrap"><h1>Equipo no encontrado</h1><p><a href="equipos.html">Volver a los equipos</a></p></main>'; return; }
+  document.title = t.name + ' · Guía NFL';
+  const c1 = t.colors[0][1], c2 = (t.colors[1] || t.colors[0])[1];
+  const list = (arr) => `<ul class="clean">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  const sec = (title, html) => html ? `<h2>${title}</h2>${html}` : '';
+  const idx = TEAMS.findIndex(x => x.id === t.id);
+  const prev = TEAMS[(idx - 1 + TEAMS.length) % TEAMS.length], next = TEAMS[(idx + 1) % TEAMS.length];
+  const sbText = t.sbWon.length
+    ? `<p><b>Ganadas (${t.sbWon.length}):</b> ${t.sbWon.join(', ')}</p>`
+    : `<p><b>Ganadas:</b> ninguna todavía.</p>`;
+  const sbLost = t.sbLost.length ? `<p><b>Perdidas (${t.sbLost.length}):</b> ${t.sbLost.join(', ')}</p>` : `<p><b>Perdidas:</b> ninguna.</p>`;
+  el.innerHTML = `
+  <section class="team-hero" style="background:${c1};background-image:repeating-linear-gradient(135deg,transparent 0 26px,${c2}33 26px 30px)">
+    <div class="wrap">
+      ${NFL.badge(t, 'lg')}
+      <div class="title-box"><p class="kicker">${t.conf} ${t.div}</p><h1>${t.name}</h1><p>${t.city}</p></div>
+    </div>
+  </section>
+  <main class="wrap narrow">
+    <div class="facts">
+      <div class="fact"><b>Fundación</b><span>${t.founded}</span></div>
+      <div class="fact"><b>Estadio</b><span>${t.stadium}</span></div>
+      <div class="fact"><b>Super Bowls</b><span>${t.sbWon.length} ganadas · ${t.sbLost.length} perdidas</span></div>
+      <div class="fact"><b>División</b><span>${t.conf} ${t.div}</span></div>
+      ${t.nick ? `<div class="fact"><b>Apodos</b><span>${t.nick}</span></div>` : ''}
+    </div>
+
+    <h2>Historia</h2>
+    <p>${t.origin}</p>
+    <p>${t.history}</p>
+
+    <h2>Jugadores clave (2026)</h2>
+    <div class="card">${t.current.map(p => `<div class="player"><span class="pos">${p[0]}</span><div><b>${p[1]}</b>${NFL.star(p[2])}${p[3] ? `<br><small>${p[3]}</small>` : ''}</div></div>`).join('')}</div>
+    <p class="muted"><span class="star">★</span> = muy conocido y muy bueno.</p>
+    <p><a href="enfrentamiento.html?a=${t.id}&b=${t.rivals[0]}">Ver todos sus titulares sobre el campo →</a></p>
+
+    ${sec('Leyendas del equipo', list(t.legends))}
+
+    <h2>Super Bowls y títulos</h2>
+    ${sbText}${sbLost}
+    ${t.titles ? `<p>${t.titles}</p>` : ''}
+
+    <h2>Estadio</h2>
+    <p><b>${t.stadium}.</b> ${t.stadiumInfo}</p>
+    <p><a href="mapa.html#${t.id}">Ver en el mapa</a></p>
+
+    <h2>Colores, logo y equipación</h2>
+    <div class="swatches">${t.colors.map(([n, h]) => `<span class="sw"><i style="background:${h}"></i>${n}</span>`).join('')}</div>
+    <p><b>Logo:</b> ${t.logo}</p>
+    <p><b>Equipación:</b> ${t.uniform}</p>
+
+    ${sec('Curiosidades', t.curious.length ? list(t.curious) : '')}
+    ${sec('Tradiciones y cánticos', t.traditions.length ? list(t.traditions) : '')}
+    ${sec('Famosos que lo apoyan', t.famous.length ? list(t.famous) : '')}
+    ${sec('En la ficción', t.fiction.length ? list(t.fiction) : '')}
+
+    <h2>Rivales</h2>
+    <div class="grid g2">${t.rivals.map(r => NFL.link(NFL.team(r))).join('')}</div>
+    <p><a href="rivalidades.html">Ver las grandes rivalidades</a></p>
+
+    <div style="display:flex;justify-content:space-between;gap:10px;margin-top:34px;flex-wrap:wrap">
+      <a href="${NFL.href(prev)}">← ${prev.name}</a>
+      <a href="equipos.html">Todos los equipos</a>
+      <a href="${NFL.href(next)}">${next.name} →</a>
+    </div>
+  </main>`;
+})();
+</script>

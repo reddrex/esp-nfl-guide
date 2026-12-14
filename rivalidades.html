@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rivalidades · Guía NFL</title>
+<meta name="description" content="Las grandes rivalidades de la NFL: por qué se odian y los partidos que las definen.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 40'%3E%3Cellipse cx='32' cy='20' rx='30' ry='18' fill='%238a4b22'/%3E%3Cpath d='M14 20h36M24 16v8M32 16v8M40 16v8' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+
+<script src="data/teams-afc.js"></script>
+<script src="data/teams-nfc.js"></script>
+</head>
+<body>
+<section class="hero"><div class="wrap">
+  <p class="kicker">Odio deportivo</p>
+  <h1>Rivalidades</h1>
+  <p>Los rivales de división se ven dos veces cada año, así que la mayoría de los odios nacen ahí. Otros vienen de finales de playoffs o de una Super Bowl perdida. Si ves uno de estos partidos, espera más intensidad (y más peleas) de lo normal.</p>
+</div></section>
+<main class="wrap">
+  <div id="rv" class="grid g2" style="margin-top:24px"></div>
+</main>
+
+
+<script src="assets/app.js"></script>
+<script>
+const R = [
+ ['chi','gb','La más antigua','Se enfrentan desde 1921, más que ningún otro par de equipos de la NFL: más de 200 partidos. Dos ciudades del Medio Oeste, los dos equipos fundadores de la liga moderna y una vecindad que no se soportan. Los Packers adelantaron a los Bears en el historial en 2017 y no lo han soltado.'],
+ ['dal','phi','La que más se odia del Este','Los Cowboys son "el equipo de América"; los Eagles, el de una ciudad orgullosa que odia a los Cowboys por encima de todo. En 1989 hubo hasta un "Bounty Bowl", con acusaciones de que el entrenador de los Eagles pagaba por lesionar a jugadores de Dallas.'],
+ ['dal','sf','Las finales de los 80 y 90','Se jugaron la final de la NFC una y otra vez: "The Catch" en 1982 y tres seguidas a principios de los 90, que decidieron quién iba a ganar la Super Bowl.'],
+ ['nyg','phi','Las sorpresas de los Meadowlands','Dos "milagros": en 1978 los Giants perdieron un partido ganado por un fumble en los últimos segundos, y en 2010 DeSean Jackson ganó para los Eagles con un retorno de punt en la última jugada.'],
+ ['pit','bal','La más física','Probablemente la rivalidad más dura de la NFL actual: dos defensas brutales, partidos de pocos puntos y muchos golpes. Suelen decidir la división.'],
+ ['pit','cle','Turnpike Rivalry','Pittsburgh y Cleveland están unidas por la autopista (el "turnpike") y separadas por la historia: los Steelers ganan casi siempre, y eso en Cleveland duele.'],
+ ['cin','cle','Battle of Ohio','Los dos equipos de Ohio, y con historia familiar: Paul Brown fundó los Browns, lo echaron, y fundó los Bengals para vengarse.'],
+ ['ne','nyj','Border War','Bill Belichick dimitió como entrenador de los Jets en el año 2000, el mismo día en que iban a presentarle, con una nota escrita en una servilleta, y se fue a los Patriots. Con él, los Patriots dominaron a los Jets durante 20 años.'],
+ ['ne','ind','Brady contra Manning','La gran rivalidad de los 2000: los dos mejores quarterbacks de su generación se encontraron una y otra vez en los playoffs. Además, el escándalo de los balones desinflados ("Deflategate") nació en un partido entre ellos en 2015.'],
+ ['kc','lv','La rivalidad de la AFL','Desde los primeros años de la AFL. Durante los 70 y los 90 fue la más violenta y amarga de la liga. Hoy los Chiefs la dominan, pero el odio sigue intacto.'],
+ ['den','lv','El Oeste salvaje','Otra rivalidad de la AFL, con picos de tensión desde los 60. Sus aficiones son de las más ruidosas de la división.'],
+ ['kc','buf','La rivalidad moderna','Mahomes contra Josh Allen: los dos mejores quarterbacks de su época, con duelos de playoffs que se ven como clásicos instantáneos, como el de los "13 segundos" de 2022. Los Chiefs han ganado casi todos los de playoffs.'],
+ ['kc','phi','Las finales recientes','Dos Super Bowls en tres años (una para cada uno), el antiguo equipo de Andy Reid y los hermanos Kelce, uno en cada lado.'],
+ ['sf','sea','Harbaugh contra Carroll','A principios de los 2010 eran los dos mejores equipos de la NFC y sus entrenadores se detestaban desde la universidad. La final de la NFC de 2014 se decidió cuando Richard Sherman desvió un pase en la end zone ("The Tip").'],
+ ['no','atl','La del Sur','La rivalidad más antigua de la NFC Sur. En 2006, en el primer partido en el Superdome tras el huracán Katrina, los Saints ganaron precisamente a los Falcons.'],
+ ['lar','sf','La de California','Rivales desde los años 50. Hoy enfrenta a dos de los mejores entrenadores ofensivos de la liga, Sean McVay y Kyle Shanahan, que además fueron compañeros.'],
+ ['ind','bal','La herida de Baltimore','Los Colts se fueron de Baltimore de noche en 1984. Cuando llegaron los Ravens, la ciudad tuvo por fin a quién animar contra "los traidores".']
+];
+document.getElementById('rv').innerHTML = R.map(([a,b,title,text]) => {
+  const A = NFL.team(a), B = NFL.team(b);
+  return `<div class="card"><div style="display:flex;gap:8px;align-items:center;margin-bottom:6px">${NFL.badge(A)}<span style="font-family:'Archivo Black'">VS</span>${NFL.badge(B)}</div>
+    <h3 style="margin:.3em 0">${title}</h3><p class="muted" style="margin:0 0 6px"><a href="${NFL.href(A)}">${A.name}</a> contra <a href="${NFL.href(B)}">${B.name}</a></p><p>${text}</p>
+    <a href="enfrentamiento.html?a=${a}&b=${b}">Ver sus titulares cara a cara →</a></div>`;
+}).join('');
+</script>
+</body>
+</html>

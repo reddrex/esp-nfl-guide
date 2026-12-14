@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equipos · Guía NFL</title>
+<meta name="description" content="Los 32 equipos de la NFL: ciudad, estadio, colores, Super Bowls, jugadores clave, historia y curiosidades.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 40'%3E%3Cellipse cx='32' cy='20' rx='30' ry='18' fill='%238a4b22'/%3E%3Cpath d='M14 20h36M24 16v8M32 16v8M40 16v8' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+
+<script src="data/teams-afc.js"></script>
+<script src="data/teams-nfc.js"></script>
+</head>
+<body>
+<section class="hero"><div class="wrap">
+  <p class="kicker">Paso 5</p>
+  <h1>Los 32 equipos</h1>
+  <p>Cada ficha tiene el estadio, los colores y la equipación, las Super Bowls, los jugadores que hay que conocer, las leyendas, las tradiciones de su afición, los famosos que lo apoyan y sus rivales.</p>
+</div></section>
+<main class="wrap">
+  <div class="tip"><b>¿A qué equipo animar?</b> Mucha gente elige por una ciudad que le gusta, por unos colores, por un jugador o por quien anima su pareja. No hay respuesta mala... salvo cambiar de equipo cada año.</div>
+  <div class="filters" id="filters">
+    <button data-f="all" class="on">Todos</button>
+    <button data-f="AFC">AFC</button>
+    <button data-f="NFC">NFC</button>
+    <input id="q" type="search" placeholder="Buscar equipo o ciudad..." aria-label="Buscar equipo">
+  </div>
+  <div id="list"></div>
+  <p class="muted"><span class="star">★</span> = jugador muy conocido y muy bueno.</p>
+</main>
+
+
+<script src="assets/app.js"></script>
+<script>
+let filt = 'all', q = '';
+function render() {
+  const out = [];
+  ['AFC','NFC'].forEach(conf => {
+    if (filt !== 'all' && filt !== conf) return;
+    NFL.DIVS.forEach(d => {
+      const ts = TEAMS.filter(t => t.conf === conf && t.div === d &&
+        (!q || (t.name + ' ' + t.city + ' ' + t.stadium).toLowerCase().includes(q)));
+      if (!ts.length) return;
+      out.push(`<h3><span class="pill ${conf.toLowerCase()}">${conf}</span> División ${d}</h3><div class="grid g2">` +
+        ts.map(t => `<a class="card" href="${NFL.href(t)}" style="display:flex;gap:14px;align-items:flex-start">
+          ${NFL.badge(t)}
+          <div><b style="font-size:1.1rem">${t.name}</b><br>
+          <small>${t.city} · ${t.stadium}</small><br>
+          <small>🏆 ${t.sbWon.length ? t.sbWon.length + ' Super Bowl' + (t.sbWon.length > 1 ? 's' : '') : 'Sin Super Bowls'}
+          · ${t.current.filter(p => p[2]).map(p => p[1] + ' ★').join(', ') || t.current[0][1]}</small></div></a>`).join('') + `</div>`);
+    });
+  });
+  document.getElementById('list').innerHTML = out.join('') || '<p>No hay ningún equipo con ese nombre.</p>';
+}
+document.querySelectorAll('#filters button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#filters button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); filt = b.dataset.f; render();
+});
+document.getElementById('q').oninput = e => { q = e.target.value.trim().toLowerCase(); render(); };
+render();
+</script>
+</body>
+</html>

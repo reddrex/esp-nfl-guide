@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa · Guía NFL</title>
+<meta name="description" content="Mapa interactivo con el estadio de cada uno de los 32 equipos de la NFL.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 40'%3E%3Cellipse cx='32' cy='20' rx='30' ry='18' fill='%238a4b22'/%3E%3Cpath d='M14 20h36M24 16v8M32 16v8M40 16v8' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css"><script src="assets/vendor/leaflet/leaflet.js"></script>
+<script src="data/teams-afc.js"></script>
+<script src="data/teams-nfc.js"></script>
+</head>
+<body>
+<!-- leaflet -->
+<section class="hero"><div class="wrap">
+  <p class="kicker">Dónde juega cada uno</p>
+  <h1>Mapa de la NFL</h1>
+  <p>Toca un equipo para ver su estadio. Fíjate en cómo se concentran en el este y en lo poco que hay en el centro del país: hay estados enteros sin equipo.</p>
+</div></section>
+<main class="wrap">
+  <div class="filters" id="mf">
+    <button data-f="all" class="on">Todos</button>
+    <button data-f="AFC">Solo AFC</button>
+    <button data-f="NFC">Solo NFC</button>
+  </div>
+  <div id="map" aria-label="Mapa de Estados Unidos con los estadios de la NFL"></div>
+  <div class="grid g2" style="margin-top:24px">
+    <div class="note"><b>Estadios compartidos:</b> los dos equipos de Nueva York (Giants y Jets) juegan en el mismo estadio, en Nueva Jersey, y los dos de Los Ángeles (Rams y Chargers), en el SoFi. En el mapa sus marcas aparecen un poco separadas para que se vean las dos.</div>
+    <div class="tip"><b>Husos horarios:</b> Estados Unidos tiene varios. Los partidos de los domingos empiezan a las 13:00 de la costa este, que son las 19:00 en España. El partido estelar del domingo noche acaba de madrugada en España.</div>
+  </div>
+</main>
+
+
+<script src="assets/app.js"></script>
+<script>
+const map = L.map('map', { scrollWheelZoom: false }).setView([38.5, -96], 4);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+  subdomains: 'abcd', maxZoom: 18
+}).addTo(map);
+const offsets = { nyj: [0, -0.35], nyg: [0, 0.35], lar: [0, -0.35], lac: [0, 0.35] };
+const markers = {};
+TEAMS.forEach(t => {
+  const [la, lo] = t.coords, o = offsets[t.id] || [0, 0];
+  const c1 = t.colors[0][1];
+  const icon = L.divIcon({ className: '', html: `<div class="map-pin" style="background:${c1};color:${NFL.textOn(c1)}">${t.id}</div>`, iconSize: [34, 34], iconAnchor: [17, 17] });
+  const m = L.marker([la + o[0], lo + o[1]], { icon, title: t.name }).bindPopup(
+    `<b>${t.name}</b><br>${t.stadium}<br><small>${t.conf} ${t.div} · ${t.sbWon.length} Super Bowl${t.sbWon.length === 1 ? '' : 's'}</small><br><a href="${NFL.href(t)}">Ver ficha →</a>`);
+  m.addTo(map); m.team = t; markers[t.id] = m;
+});
+document.querySelectorAll('#mf button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#mf button').forEach(x => x.classList.remove('on')); b.classList.add('on');
+  Object.values(markers).forEach(m => (b.dataset.f === 'all' || m.team.conf === b.dataset.f) ? m.addTo(map) : m.remove());
+});
+const h = location.hash.slice(1);
+if (markers[h]) { map.setView(markers[h].getLatLng(), 9); markers[h].openPopup(); }
+</script>
+</body>
+</html>

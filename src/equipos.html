@@ -1,0 +1,45 @@
+<!-- title: Equipos | Los 32 equipos de la NFL: ciudad, estadio, colores, Super Bowls, jugadores clave, historia y curiosidades. -->
+<section class="hero"><div class="wrap">
+  <p class="kicker">Paso 5</p>
+  <h1>Los 32 equipos</h1>
+  <p>Cada ficha tiene el estadio, los colores y la equipación, las Super Bowls, los jugadores que hay que conocer, las leyendas, las tradiciones de su afición, los famosos que lo apoyan y sus rivales.</p>
+</div></section>
+<main class="wrap">
+  <div class="tip"><b>¿A qué equipo animar?</b> Mucha gente elige por una ciudad que le gusta, por unos colores, por un jugador o por quien anima su pareja. No hay respuesta mala... salvo cambiar de equipo cada año.</div>
+  <div class="filters" id="filters">
+    <button data-f="all" class="on">Todos</button>
+    <button data-f="AFC">AFC</button>
+    <button data-f="NFC">NFC</button>
+    <input id="q" type="search" placeholder="Buscar equipo o ciudad..." aria-label="Buscar equipo">
+  </div>
+  <div id="list"></div>
+  <p class="muted"><span class="star">★</span> = jugador muy conocido y muy bueno.</p>
+</main>
+<script data-page>
+let filt = 'all', q = '';
+function render() {
+  const out = [];
+  ['AFC','NFC'].forEach(conf => {
+    if (filt !== 'all' && filt !== conf) return;
+    NFL.DIVS.forEach(d => {
+      const ts = TEAMS.filter(t => t.conf === conf && t.div === d &&
+        (!q || (t.name + ' ' + t.city + ' ' + t.stadium).toLowerCase().includes(q)));
+      if (!ts.length) return;
+      out.push(`<h3><span class="pill ${conf.toLowerCase()}">${conf}</span> División ${d}</h3><div class="grid g2">` +
+        ts.map(t => `<a class="card" href="${NFL.href(t)}" style="display:flex;gap:14px;align-items:flex-start">
+          ${NFL.badge(t)}
+          <div><b style="font-size:1.1rem">${t.name}</b><br>
+          <small>${t.city} · ${t.stadium}</small><br>
+          <small>🏆 ${t.sbWon.length ? t.sbWon.length + ' Super Bowl' + (t.sbWon.length > 1 ? 's' : '') : 'Sin Super Bowls'}
+          · ${t.current.filter(p => p[2]).map(p => p[1] + ' ★').join(', ') || t.current[0][1]}</small></div></a>`).join('') + `</div>`);
+    });
+  });
+  document.getElementById('list').innerHTML = out.join('') || '<p>No hay ningún equipo con ese nombre.</p>';
+}
+document.querySelectorAll('#filters button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#filters button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); filt = b.dataset.f; render();
+});
+document.getElementById('q').oninput = e => { q = e.target.value.trim().toLowerCase(); render(); };
+render();
+</script>
