@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Equipos · Guía NFL</title>
-<meta name="description" content="Los 32 equipos de la NFL: ciudad, estadio, colores, Super Bowls, jugadores clave, historia y curiosidades.">
+<meta name="description" content="Los 32 equipos de la NFL en lista o en mapa: ciudad, estadio, colores, Super Bowls, jugadores clave, historia y curiosidades.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 40'%3E%3Cellipse cx='32' cy='20' rx='30' ry='18' fill='%238a4b22'/%3E%3Cpath d='M14 20h36M24 16v8M32 16v8M40 16v8' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
-
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css"><script src="assets/vendor/leaflet/leaflet.js"></script>
 <script src="data/teams-afc.js"></script>
 <script src="data/teams-nfc.js"></script>
 </head>
 <body>
+<!-- leaflet -->
 <section class="hero"><div class="wrap">
   <p class="kicker">Paso 5</p>
   <h1>Los 32 equipos</h1>
@@ -22,6 +23,10 @@
 </div></section>
 <main class="wrap">
   <div class="tip"><b>¿A qué equipo animar?</b> Mucha gente elige por una ciudad que le gusta, por unos colores, por un jugador o por quien anima su pareja. No hay respuesta mala... salvo cambiar de equipo cada año.</div>
+  <div class="filters" id="views">
+    <button data-v="lista" class="on">☰ Lista</button>
+    <button data-v="mapa">🗺️ Mapa</button>
+  </div>
   <div class="filters" id="filters">
     <button data-f="all" class="on">Todos</button>
     <button data-f="AFC">AFC</button>
@@ -29,6 +34,13 @@
     <input id="q" type="search" placeholder="Buscar equipo o ciudad..." aria-label="Buscar equipo">
   </div>
   <div id="list"></div>
+  <div id="mapview" hidden>
+    <div id="map" aria-label="Mapa de Estados Unidos con los estadios de la NFL"></div>
+    <div class="grid g2" style="margin-top:24px">
+      <div class="note"><b>Fíjate:</b> los equipos se concentran en el este y hay estados enteros del centro sin equipo. Los dos de Nueva York (Giants y Jets) comparten estadio en Nueva Jersey, y los dos de Los Ángeles (Rams y Chargers), el SoFi; en el mapa aparecen un poco separados para que se vean.</div>
+      <div class="tip"><b>Husos horarios:</b> Estados Unidos tiene varios, así que no todos los partidos empiezan a la misma hora. Los horarios en España están en <a href="ver-partido.html#horarios">Ver un partido</a>.</div>
+    </div>
+  </div>
   <p class="muted"><span class="star">★</span> = jugador muy conocido y muy bueno.</p>
 </main>
 
@@ -54,13 +66,47 @@ function render() {
     });
   });
   document.getElementById('list').innerHTML = out.join('') || '<p>No hay ningún equipo con ese nombre.</p>';
+  if (window.markers) Object.values(markers).forEach(m => {
+    const t = m.team, ok = (filt === 'all' || t.conf === filt) && (!q || (t.name + ' ' + t.city + ' ' + t.stadium).toLowerCase().includes(q));
+    ok ? m.addTo(map) : m.remove();
+  });
 }
+let map, markers;
+function initMap() {
+  if (map) return;
+  map = L.map('map', { scrollWheelZoom: false }).setView([38.5, -96], 4);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    subdomains: 'abcd', maxZoom: 18
+  }).addTo(map);
+  const offsets = { nyj: [0, -0.35], nyg: [0, 0.35], lar: [0, -0.35], lac: [0, 0.35] };
+  markers = window.markers = {};
+  TEAMS.forEach(t => {
+    const [la, lo] = t.coords, o = offsets[t.id] || [0, 0], c1 = t.colors[0][1];
+    const icon = L.divIcon({ className: '', html: `<div class="map-pin" style="background:${c1};color:${NFL.textOn(c1)}">${t.id}</div>`, iconSize: [34, 34], iconAnchor: [17, 17] });
+    const m = L.marker([la + o[0], lo + o[1]], { icon, title: t.name }).bindPopup(
+      `<b>${t.name}</b><br>${t.stadium}<br><small>${t.conf} ${t.div} · ${t.sbWon.length} Super Bowl${t.sbWon.length === 1 ? '' : 's'}</small><br><a href="${NFL.href(t)}">Ver ficha →</a>`);
+    m.addTo(map); m.team = t; markers[t.id] = m;
+  });
+}
+function setView(v, focus) {
+  document.querySelectorAll('#views button').forEach(x => x.classList.toggle('on', x.dataset.v === v));
+  document.getElementById('list').hidden = v !== 'lista';
+  document.getElementById('mapview').hidden = v !== 'mapa';
+  if (v === 'mapa') {
+    initMap(); map.invalidateSize(); render();
+    if (focus && markers[focus]) { map.setView(markers[focus].getLatLng(), 9); markers[focus].openPopup(); }
+  }
+}
+document.querySelectorAll('#views button').forEach(b => b.onclick = () => { setView(b.dataset.v); history.replaceState(null, '', b.dataset.v === 'mapa' ? '#mapa' : location.pathname); });
 document.querySelectorAll('#filters button').forEach(b => b.onclick = () => {
   document.querySelectorAll('#filters button').forEach(x => x.classList.remove('on'));
   b.classList.add('on'); filt = b.dataset.f; render();
 });
 document.getElementById('q').oninput = e => { q = e.target.value.trim().toLowerCase(); render(); };
 render();
+const hh = location.hash.slice(1);
+if (hh.startsWith('mapa')) setView('mapa', hh.split('-')[1]);
 </script>
 </body>
 </html>

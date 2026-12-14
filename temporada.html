@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Temporada y Super Bowl · Guía NFL</title>
-<meta name="description" content="El calendario de la NFL, cómo funcionan los playoffs, cómo se llega a la Super Bowl y todos los campeones.">
+<title>La liga y la temporada · Guía NFL</title>
+<meta name="description" content="Esta página se ha movido.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 40'%3E%3Cellipse cx='32' cy='20' rx='30' ry='18' fill='%238a4b22'/%3E%3Cpath d='M14 20h36M24 16v8M32 16v8M40 16v8' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,102 +15,9 @@
 <script src="data/teams-nfc.js"></script>
 </head>
 <body>
-<section class="hero"><div class="wrap">
-  <p class="kicker">Paso 2</p>
-  <h1>Temporada y Super Bowl</h1>
-  <p>Un año de NFL tiene dos mitades: la temporada (de agosto a febrero) y la "offseason" o pretemporada larga, en la que se ficha y se hace el draft.</p>
-</div></section>
-<main class="wrap">
-  <h2>El año de la NFL</h2>
-  <div class="timeline">
-    <div class="tl"><div class="when">Agosto · Pretemporada</div>3 partidos amistosos por equipo. Los titulares apenas juegan: sirven para probar a los jugadores que luchan por un puesto.</div>
-    <div class="tl"><div class="when">Septiembre a principios de enero · Temporada regular</div>18 semanas, 17 partidos por equipo y una semana de descanso. Se juega sobre todo el <b>domingo</b>, más un partido el jueves por la noche y otro el lunes por la noche.</div>
-    <div class="tl"><div class="when">Enero · Playoffs</div>14 equipos, eliminatorias a partido único. Quien pierde, se va a casa.</div>
-    <div class="tl"><div class="when">Febrero · Super Bowl</div>La final, en un estadio elegido con años de antelación. Una semana antes, el Pro Bowl (el partido de las estrellas, que es más un espectáculo que un partido serio).</div>
-    <div class="tl"><div class="when">Marzo · Agencia libre</div>Los jugadores sin contrato pueden fichar por quien quieran. También es época de traspasos.</div>
-    <div class="tl"><div class="when">Finales de abril · Draft</div>Los equipos eligen por turnos a los jugadores que salen de la universidad. El peor equipo de la temporada elige primero. Es un evento televisado enorme.</div>
-    <div class="tl"><div class="when">Mayo a julio · Entrenamientos</div>Entrenamientos voluntarios y, a finales de julio, el <i>training camp</i>, la concentración de verano.</div>
-  </div>
-
-  <div class="tip"><b>Fechas especiales:</b> el Día de Acción de Gracias (cuarto jueves de noviembre) hay tres partidos seguidos, y desde hace poco también se juega el día de Navidad. Son de los días con más audiencia del año.</div>
-
-  <h2>¿Cómo se llega a la Super Bowl?</h2>
-  <h3>1. Clasificarse para los playoffs</h3>
-  <p>Pasan <b>7 equipos por conferencia</b> (14 en total), ordenados del 1 al 7. Ese número se llama <b>seed</b> (cabeza de serie):</p>
-  <div class="grid g2">
-    <div class="card"><h4>Seeds 1 a 4</h4><p>Los <b>4 campeones de división</b> de la conferencia, ordenados por su balance de victorias. Ganar la división te asegura jugar en casa la primera ronda, aunque hayas ganado menos partidos que un equipo de otra división.</p></div>
-    <div class="card"><h4>Seeds 5 a 7 (wild cards)</h4><p>Los <b>3 mejores equipos</b> de la conferencia que <b>no</b> han ganado su división. Se les llama comodines o <i>wild cards</i>.</p></div>
-  </div>
-
-  <h3>2. Superar las rondas</h3>
-  <div class="diagram">
-    <svg viewBox="0 0 900 360" role="img" aria-label="Cuadro de playoffs de una conferencia">
-      <style>.bx{fill:#fff;stroke:#0b1a33;stroke-width:2}.tx{font:600 16px 'Space Grotesk',sans-serif;fill:#14181f}.hd{font:700 19px 'Archivo Black',sans-serif;fill:#c8102e;text-anchor:middle}.ln{stroke:#0b1a33;stroke-width:2;fill:none}</style>
-      <text class="hd" x="120" y="24">WILD CARD</text><text class="hd" x="420" y="24">DIVISIONAL</text><text class="hd" x="700" y="24">FINAL DE CONFERENCIA</text>
-      <rect class="bx" x="20" y="40" width="200" height="44" rx="8"/><text class="tx" x="34" y="68">Seed 1: descansa</text>
-      <rect class="bx" x="20" y="110" width="200" height="44" rx="8"/><text class="tx" x="34" y="138">Seed 2 vs seed 7</text>
-      <rect class="bx" x="20" y="180" width="200" height="44" rx="8"/><text class="tx" x="34" y="208">Seed 3 vs seed 6</text>
-      <rect class="bx" x="20" y="250" width="200" height="44" rx="8"/><text class="tx" x="34" y="278">Seed 4 vs seed 5</text>
-      <rect class="bx" x="320" y="80" width="200" height="60" rx="8"/><text class="tx" x="332" y="104">Seed 1 vs el peor</text><text class="tx" x="332" y="126">ganador que quede</text>
-      <rect class="bx" x="320" y="210" width="200" height="60" rx="8"/><text class="tx" x="332" y="234">Los otros dos</text><text class="tx" x="332" y="256">ganadores</text>
-      <rect class="bx" x="600" y="140" width="200" height="60" rx="8"/><text class="tx" x="612" y="166">Campeón de</text><text class="tx" x="612" y="188">conferencia</text>
-      <path class="ln" d="M220 62h50v48h50M220 132h50v-22M220 202h50v38h50M220 272h50v-32"/>
-      <path class="ln" d="M520 110h40v60h40M520 240h40v-70"/>
-      <path class="ln" d="M800 170h40" /><text class="tx" x="812" y="230" font-weight="700">→ Super Bowl</text>
-    </svg>
-    <p class="caption">Esto ocurre igual en la AFC y en la NFC. Tras cada ronda se reordena: el seed más alto que siga vivo juega en casa contra el más bajo.</p>
-  </div>
-  <ul class="clean">
-    <li><b>Wild Card Round</b>: el seed 1 descansa (<i>bye</i>) y pasa directamente. Se juegan 2 contra 7, 3 contra 6 y 4 contra 5, siempre en casa del mejor seed.</li>
-    <li><b>Divisional Round</b>: quedan 4 equipos. El seed 1 recibe al ganador con peor seed; los otros dos se enfrentan entre sí.</li>
-    <li><b>Conference Championship</b> (final de conferencia): los 2 supervivientes se juegan el trofeo de su conferencia (George Halas en la NFC, Lamar Hunt en la AFC).</li>
-  </ul>
-
-  <h3>3. La Super Bowl</h3>
-  <p>El campeón de la AFC y el de la NFC se enfrentan en un estadio decidido de antemano, normalmente en una ciudad con buen clima o un estadio cubierto. El ganador se lleva el <b>Trofeo Vince Lombardi</b>. Puede tocarle jugar en su propio estadio, pero solo ha pasado dos veces (Buccaneers en 2021 y Rams en 2022).</p>
-  <div class="note"><b>Los números romanos:</b> cada Super Bowl se numera en romanos (la de 2026 fue la LX, es decir, la 60). La única excepción fue la 50, que se escribió en números normales porque "L" quedaba feo en los carteles. La Super Bowl lleva el número de la temporada que cierra, que empezó el año anterior: la Super Bowl LXI, de febrero de 2027, es la final de la temporada 2026.</div>
-  <p>La Super Bowl es mucho más que un partido: es casi una fiesta nacional. Los anuncios cuestan millones, el espectáculo del descanso es uno de los conciertos más vistos del año (ver <a href="cultura-pop.html">Cultura pop</a>) y millones de personas organizan fiestas en casa.</p>
-
-  <h2>Equipos con más Super Bowls</h2>
-  <div id="ranking" class="grid g4"></div>
-  <p>Hay 12 equipos que nunca han ganado la Super Bowl y 4 que ni siquiera la han jugado: <a href="equipo.html?id=cle">Browns</a>, <a href="equipo.html?id=det">Lions</a>, <a href="equipo.html?id=jax">Jaguars</a> y <a href="equipo.html?id=hou">Texans</a>.</p>
-
-  <h2>Todas las Super Bowls</h2>
-  <div class="table-wrap"><table id="sbtable">
-    <thead><tr><th>Nº</th><th>Fecha</th><th>Ganador</th><th>Resultado</th><th>Perdedor</th></tr></thead>
-    <tbody></tbody>
-  </table></div>
-  <p class="muted">Algunos equipos ganaron con otro nombre o en otra ciudad: los Raiders en Oakland y Los Ángeles, los Colts en Baltimore y los Rams en St. Louis. "OT" significa que se decidió en la prórroga.</p>
-</main>
-
+<main class="wrap"><p>Esta página ahora forma parte de <a href="liga.html">La liga y la temporada</a>.</p></main>
+<script>location.replace('liga.html' + (location.hash || '#ano'));</script>
 
 <script src="assets/app.js"></script>
-<script>
-const SB = [
- ['I',1967,'gb','35-10','kc'],['II',1968,'gb','33-14','lv'],['III',1969,'nyj','16-7','ind'],['IV',1970,'kc','23-7','min'],
- ['V',1971,'ind','16-13','dal'],['VI',1972,'dal','24-3','mia'],['VII',1973,'mia','14-7','was'],['VIII',1974,'mia','24-7','min'],
- ['IX',1975,'pit','16-6','min'],['X',1976,'pit','21-17','dal'],['XI',1977,'lv','32-14','min'],['XII',1978,'dal','27-10','den'],
- ['XIII',1979,'pit','35-31','dal'],['XIV',1980,'pit','31-19','lar'],['XV',1981,'lv','27-10','phi'],['XVI',1982,'sf','26-21','cin'],
- ['XVII',1983,'was','27-17','mia'],['XVIII',1984,'lv','38-9','was'],['XIX',1985,'sf','38-16','mia'],['XX',1986,'chi','46-10','ne'],
- ['XXI',1987,'nyg','39-20','den'],['XXII',1988,'was','42-10','den'],['XXIII',1989,'sf','20-16','cin'],['XXIV',1990,'sf','55-10','den'],
- ['XXV',1991,'nyg','20-19','buf'],['XXVI',1992,'was','37-24','buf'],['XXVII',1993,'dal','52-17','buf'],['XXVIII',1994,'dal','30-13','buf'],
- ['XXIX',1995,'sf','49-26','lac'],['XXX',1996,'dal','27-17','pit'],['XXXI',1997,'gb','35-21','ne'],['XXXII',1998,'den','31-24','gb'],
- ['XXXIII',1999,'den','34-19','atl'],['XXXIV',2000,'lar','23-16','ten'],['XXXV',2001,'bal','34-7','nyg'],['XXXVI',2002,'ne','20-17','lar'],
- ['XXXVII',2003,'tb','48-21','lv'],['XXXVIII',2004,'ne','32-29','car'],['XXXIX',2005,'ne','24-21','phi'],['XL',2006,'pit','21-10','sea'],
- ['XLI',2007,'ind','29-17','chi'],['XLII',2008,'nyg','17-14','ne'],['XLIII',2009,'pit','27-23','ari'],['XLIV',2010,'no','31-17','ind'],
- ['XLV',2011,'gb','31-25','pit'],['XLVI',2012,'nyg','21-17','ne'],['XLVII',2013,'bal','34-31','sf'],['XLVIII',2014,'sea','43-8','den'],
- ['XLIX',2015,'ne','28-24','sea'],['50',2016,'den','24-10','car'],['LI',2017,'ne','34-28 (OT)','atl'],['LII',2018,'phi','41-33','ne'],
- ['LIII',2019,'ne','13-3','lar'],['LIV',2020,'kc','31-20','sf'],['LV',2021,'tb','31-9','kc'],['LVI',2022,'lar','23-20','cin'],
- ['LVII',2023,'kc','38-35','phi'],['LVIII',2024,'kc','25-22 (OT)','sf'],['LIX',2025,'phi','40-22','kc'],['LX',2026,'sea','29-13','ne']
-];
-const nm = id => { const t = NFL.team(id); return `<a href="${NFL.href(t)}">${t.name}</a>`; };
-document.querySelector('#sbtable tbody').innerHTML = SB.slice().reverse().map(([n,y,w,s,l]) =>
-  `<tr><td><b>${n}</b></td><td class="num">${y}</td><td>${nm(w)}</td><td class="num">${s}</td><td>${nm(l)}</td></tr>`).join('');
-const count = {}; SB.forEach(r => count[r[2]] = (count[r[2]]||0)+1);
-document.getElementById('ranking').innerHTML = Object.entries(count).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([id,c]) => {
-  const t = NFL.team(id);
-  return `<a class="card" href="${NFL.href(t)}" style="display:flex;gap:12px;align-items:center">${NFL.badge(t)}<div><b>${t.name}</b><br><span class="big-num" style="font-size:1.8rem">${c}</span></div></a>`;
-}).join('');
-</script>
 </body>
 </html>

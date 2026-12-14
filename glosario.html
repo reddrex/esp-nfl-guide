@@ -18,9 +18,10 @@
 <section class="hero"><div class="wrap">
   <p class="kicker">Para no perderse</p>
   <h1>Glosario</h1>
-  <p>Las palabras que oirás en cualquier retransmisión, explicadas en una o dos frases.</p>
+  <p>Las palabras que oirás en cualquier retransmisión (y en las noticias de fichajes), explicadas en una o dos frases.</p>
 </div></section>
 <main class="wrap narrow">
+  <div class="filters" id="gcat"><button data-c="" class="on">Todo</button><button data-c="dinero">💰 Dinero</button></div>
   <div class="filters"><input id="gq" type="search" placeholder="Buscar término..." aria-label="Buscar término" style="flex:1"></div>
   <div id="gl"></div>
 </main>
@@ -29,6 +30,21 @@
 <script src="assets/app.js"></script>
 <script>
 const G = [
+ ['AAV','Average annual value: la media que cobra al año un contrato. Se usa para comparar.','dinero'],
+ ['Cap hit','Lo que cuenta un jugador para el salary cap en un año (no siempre coincide con lo que cobra).','dinero'],
+ ['Cap space','El espacio libre que le queda a un equipo bajo el tope.','dinero'],
+ ['Cut / release','Despedir a un jugador. Deja de cobrar lo no garantizado, pero puede generar dead money.','dinero'],
+ ['Dead money','Dinero que cuenta para el cap por jugadores que ya no están.','dinero'],
+ ['Extension','Renovación de un contrato antes de que acabe.','dinero'],
+ ['Franchise tag','Obligar a un jugador a quedarse un año más a cambio de un sueldo muy alto.','dinero'],
+ ['Free agent','Agente libre: jugador sin contrato que puede fichar por quien quiera. La agencia libre empieza en marzo.','dinero'],
+ ['Guaranteed money','La parte del contrato que el jugador cobrará pase lo que pase.','dinero'],
+ ['Holdout / hold-in','Negarse a entrenar (o ir pero no participar) para forzar una renovación.','dinero'],
+ ['Restructure','Convertir sueldo en bonus para liberar espacio en el cap ahora y pagarlo después.','dinero'],
+ ['Rookie contract','El contrato de novato, con sueldo fijado por la posición en el draft.','dinero'],
+ ['Salary cap','El tope de gasto en sueldos de cada equipo: 301,2 millones de dólares en 2026.','dinero'],
+ ['Signing bonus','Bonus por firmar: se cobra al momento y cuenta repartido en el cap durante hasta 5 años.','dinero'],
+ ['Void years','Años falsos añadidos al final de un contrato para repartir más el bonus.','dinero'],
  ['All-Pro','El mejor jugador de cada posición en una temporada, elegido por periodistas. Es un honor más prestigioso que el Pro Bowl.'],
  ['Audible','Cuando el quarterback cambia la jugada en la línea, gritando códigos, al ver cómo se ha colocado la defensa.'],
  ['Blitz','Cuando la defensa manda a por el quarterback a más jugadores de lo normal (linebackers o defensores de la secundaria). Arriesgado: si no llegan, quedan huecos atrás.'],
@@ -48,7 +64,6 @@ const G = [
  ['Flag','Pañuelo amarillo que lanzan los árbitros cuando ven una falta.'],
  ['Formation','Cómo se colocan los jugadores antes de la jugada. Ver Jugadas y formaciones.'],
  ['Franchise quarterback','Un QB tan bueno que se construye el equipo a su alrededor durante años.'],
- ['Free agent','Agente libre: jugador sin contrato que puede fichar por cualquier equipo.'],
  ['Fumble','Cuando el jugador con balón lo pierde antes de ser derribado. Puede recuperarlo cualquiera.'],
  ['Hail Mary','Un pase larguísimo y desesperado a la end zone en la última jugada, "rezando" para que alguien lo atrape.'],
  ['Hash marks','Las marcas cortas del centro del campo, entre las que siempre se coloca el balón.'],
@@ -75,7 +90,7 @@ const G = [
  ['Rookie','Novato: jugador en su primera temporada.'],
  ['Sack','Derribar al quarterback detrás de la línea de scrimmage antes de que lance.'],
  ['Safety','Dos cosas: la posición defensiva del fondo (free safety y strong safety) y una forma de puntuar (2 puntos para la defensa al derribar al atacante en su propia end zone).'],
- ['Salary cap','Tope salarial: lo máximo que cada equipo puede gastar en sueldos.'],
+
  ['Scramble','Cuando el QB, acosado, sale corriendo del pocket, para lanzar en carrera o correr él.'],
  ['Screen','Un pase corto detrás de la línea a un jugador que tiene bloqueadores delante. Sirve contra defensas que atacan mucho al QB.'],
  ['Seed','El número del 1 al 7 que ordena a los equipos clasificados para los playoffs en cada conferencia.'],
@@ -88,7 +103,7 @@ const G = [
  ['Two-minute drill','El ataque a toda prisa, sin huddle, de los dos últimos minutos de cada mitad.'],
  ['Touchback','Cuando un kickoff o un punt acaba en la end zone (o fuera por el fondo) y no se devuelve: el equipo receptor empieza su ataque en un punto fijo.'],
  ['Touchdown (TD)','Llevar el balón a la end zone rival. Vale 6 puntos.'],
- ['Trade','Traspaso de jugadores o de turnos del draft entre equipos.'],
+ ['Trade','Traspaso de jugadores o de turnos del draft entre equipos.','dinero'],
  ['Trick play','Jugada de engaño, como el "Philly Special" o un pase lanzado por un receptor.'],
  ['Turnover','Pérdida del balón: intercepción, fumble o no conseguir el primer down en el cuarto intento ("turnover on downs").'],
  ['Two-point conversion','Tras un touchdown, intentar una jugada desde la yarda 2 para sumar 2 puntos en vez de 1.'],
@@ -97,13 +112,18 @@ const G = [
  ['Yard','Yarda: 91 centímetros. La unidad con la que se mide todo.'],
  ['Yards after catch (YAC)','Las yardas que gana un receptor corriendo después de atrapar el balón.']
 ];
-function renderG(q='') {
-  const f = G.filter(([t,d]) => (t+' '+d).toLowerCase().includes(q));
+let cat = location.hash === '#dinero' ? 'dinero' : '', gq = '';
+const G2 = G.slice().sort((a, b) => a[0].localeCompare(b[0], 'es', { sensitivity: 'base' }));
+function renderG(q = gq) {
+  gq = q;
+  document.querySelectorAll('#gcat button').forEach(b => b.classList.toggle('on', b.dataset.c === cat));
+  const f = G2.filter(([t,d,c]) => (!cat || c === cat) && (t+' '+d).toLowerCase().includes(q));
   let html = '', last = '';
   f.forEach(([t,d]) => { const L = t[0].toUpperCase(); if (L !== last) { if (last) html += '</dl>'; html += `<div class="gl-letter">${L}</div><dl class="gloss">`; last = L; } html += `<dt>${t}</dt><dd>${d}</dd>`; });
   document.getElementById('gl').innerHTML = (html ? html + '</dl>' : '<p>No hay ningún término con esa palabra.</p>');
 }
 document.getElementById('gq').oninput = e => renderG(e.target.value.trim().toLowerCase());
+document.querySelectorAll('#gcat button').forEach(b => b.onclick = () => { cat = b.dataset.c; renderG(); });
 renderG();
 </script>
 </body>

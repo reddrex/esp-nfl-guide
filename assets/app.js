@@ -1,34 +1,44 @@
 // Cabecera, menú y pie comunes a todas las páginas, y utilidades para las fichas de equipos.
 (function () {
-  const PAGES = [
-    ['index.html', 'Inicio'],
-    ['liga.html', 'La liga'],
-    ['temporada.html', 'Temporada y Super Bowl'],
-    ['reglas.html', 'Reglas y campo'],
-    ['posiciones.html', 'Posiciones'],
-    ['jugadas.html', 'Jugadas'],
-    ['equipos.html', 'Equipos'],
-    ['enfrentamiento.html', 'Enfrentamiento'],
-    ['ver-partido.html', 'Ver un partido'],
-    ['finanzas.html', 'Dinero'],
-    ['chiefs.html', 'Chiefs'],
-    ['mapa.html', 'Mapa'],
-    ['historia.html', 'Historia'],
-    ['rivalidades.html', 'Rivalidades'],
-    ['cultura-pop.html', 'Cultura pop'],
-    ['glosario.html', 'Glosario']
+  // Menú en bloques. El orden es también la ruta de lectura (botones Anterior / Siguiente).
+  const GROUPS = [
+    ['Lo básico', [
+      ['reglas.html', 'Reglas y campo', 'Cómo se juega, cómo se puntúa y cómo es el campo.'],
+      ['posiciones.html', 'Posiciones', 'Quién es quién en el campo y qué hace cada uno.'],
+      ['liga.html', 'La liga y la temporada', 'Cómo se organiza la NFL y cómo se llega a la Super Bowl.'],
+      ['ver-partido.html', 'Ver un partido', 'La semana de un equipo, qué mirar en cada jugada y horarios en España.']]],
+    ['A fondo', [
+      ['jugadas.html', 'Jugadas y formaciones', 'Personnel, formaciones, pases, rutas, carreras y coberturas.'],
+      ['finanzas.html', 'El dinero', 'Salary cap, contratos y sueldos, con ejemplos sencillos.']]],
+    ['Equipos', [
+      ['equipos.html', 'Los 32 equipos', 'Fichas de cada equipo, en lista o en el mapa.'],
+      ['chiefs.html', 'Kansas City Chiefs', 'Todo sobre los Chiefs, a fondo.'],
+      ['rivalidades.html', 'Rivalidades', 'Los odios deportivos más famosos.'],
+      ['enfrentamiento.html', 'Enfrentamiento', 'Elige dos equipos y mira sus titulares sobre el campo.']]],
+    ['Historia y cultura', [
+      ['historia.html', 'Historia', 'Partidos, jugadores y entrenadores que hicieron la NFL.'],
+      ['cultura-pop.html', 'Cultura pop', 'Famosos, historias, parejas, tradiciones y ficción.']]],
+    ['Glosario', [
+      ['glosario.html', 'Glosario', 'Todas las palabras raras, explicadas.']]]
   ];
+  const ROUTE = GROUPS.flatMap(([g, ps]) => ps.map(p => [...p, g]));
   const here = (location.pathname.split('/').pop() || 'index.html');
   const current = here === 'equipo.html' ? 'equipos.html' : here;
 
   const ball = '<svg class="ball" viewBox="0 0 64 40" aria-hidden="true"><ellipse cx="32" cy="20" rx="30" ry="18" fill="#8a4b22"/><path d="M14 20h36" stroke="#fff" stroke-width="2.5"/><path d="M24 16v8M28 16v8M32 16v8M36 16v8M40 16v8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M8 11c4 2 4 16 0 18M56 11c-4 2-4 16 0 18" stroke="#fff" stroke-width="2" fill="none"/></svg>';
 
+  const navHTML = GROUPS.map(([g, ps]) => {
+    const act = ps.some(p => p[0] === current) ? ' active' : '';
+    if (ps.length === 1) return `<a class="top${act}" href="${ps[0][0]}">${g}</a>`;
+    return `<div class="grp${act}"><button class="top" aria-expanded="false">${g} <span aria-hidden="true">▾</span></button>
+      <div class="drop">${ps.map(([h, t]) => `<a href="${h}"${h === current ? ' class="active"' : ''}>${t}</a>`).join('')}</div></div>`;
+  }).join('');
   const header = document.createElement('header');
   header.className = 'site-header';
   header.innerHTML = `<div class="wrap bar">
     <a class="brand" href="index.html">${ball}<span>Guía NFL</span></a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menú</button>
-    <nav class="nav" id="nav">${PAGES.map(([h, t]) => `<a href="${h}"${h === current ? ' class="active"' : ''}>${t}</a>`).join('')}</nav>
+    <nav class="nav" id="nav">${navHTML}</nav>
   </div>`;
   document.body.prepend(header);
   const btn = header.querySelector('.menu-btn');
@@ -38,6 +48,33 @@
     btn.setAttribute('aria-expanded', open);
     btn.textContent = open ? 'Cerrar' : 'Menú';
   });
+  nav.querySelectorAll('.grp > button').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();
+    const g = b.parentElement, was = g.classList.contains('open');
+    nav.querySelectorAll('.grp.open').forEach(x => { x.classList.remove('open'); x.firstElementChild.setAttribute('aria-expanded', 'false'); });
+    if (!was) { g.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+  }));
+  document.addEventListener('click', () => nav.querySelectorAll('.grp.open').forEach(x => x.classList.remove('open')));
+
+  // Paso de la ruta en la cabecera de la página y botones Anterior / Siguiente
+  const idx = ROUTE.findIndex(p => p[0] === here);
+  if (idx >= 0) {
+    const k = document.querySelector('.hero .kicker');
+    if (k) k.textContent = `${ROUTE[idx][3]} · Paso ${idx + 1} de ${ROUTE.length}`;
+  }
+  const routePos = here === 'index.html' ? -1 : idx;
+  if (routePos >= -1 && (idx >= 0 || here === 'index.html')) {
+    const prev = routePos > 0 ? ROUTE[routePos - 1] : (routePos === 0 ? ['index.html', 'Inicio', 'La portada de la guía.'] : null);
+    const next = ROUTE[routePos + 1];
+    const card = (p, lab, cls) => p ? `<a class="pn ${cls}" href="${p[0]}"><small>${lab}</small><b>${p[1]}</b><span>${p[2]}</span></a>` : '<span></span>';
+    const pn = document.createElement('nav');
+    pn.className = 'wrap prevnext';
+    pn.setAttribute('aria-label', 'Página anterior y siguiente');
+    pn.innerHTML = card(prev, '← Anterior', 'prev') + card(next, here === 'index.html' ? 'Empieza por aquí →' : 'Siguiente →', 'next');
+    const main = document.querySelector('main');
+    if (main) main.after(pn);
+  }
+  window.GUIDE = { GROUPS, ROUTE };
 
   const footer = document.createElement('footer');
   footer.className = 'site-footer';
