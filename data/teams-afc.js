@@ -314,7 +314,7 @@ window.TEAMS.push(
   curious: [`Tom Brady es accionista minoritario del club desde 2024.`, `Su afición se disfraza: calaveras, pinchos, pinturas de guerra...`],
   traditions: [`El "Black Hole" de Oakland: la grada más temida de la NFL, llena de aficionados disfrazados. La afición intenta mantener el espíritu en Las Vegas.`],
   famous: [`Ice Cube`, `Snoop Dogg`, `George Lopez`],
-  fiction: [],
+  fiction: [`Dispatch (2025): en este videojuego de superhéroes se menciona a los Oakland Raiders.`],
   rivals: [`kc`, `den`, `lac`, `ne`]
 },
 {
