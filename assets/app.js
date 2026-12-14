@@ -10,6 +10,7 @@
     ['equipos.html', 'Equipos'],
     ['enfrentamiento.html', 'Enfrentamiento'],
     ['ver-partido.html', 'Ver un partido'],
+    ['finanzas.html', 'Dinero'],
     ['chiefs.html', 'Chiefs'],
     ['mapa.html', 'Mapa'],
     ['historia.html', 'Historia'],

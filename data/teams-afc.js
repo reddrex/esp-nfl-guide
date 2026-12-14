@@ -3,7 +3,7 @@
 window.TEAMS = window.TEAMS || [];
 window.TEAMS.push(
 {
-  id: `buf`, name: `Buffalo Bills`, city: `Buffalo (Nueva York)`, conf: `AFC`, div: `Este`,
+  id: `buf`, mascot: `Billy Buffalo, un bisonte azul.`, name: `Buffalo Bills`, city: `Buffalo (Nueva York)`, conf: `AFC`, div: `Este`,
   founded: 1960, origin: `Nacieron en 1960 en la AFL, la liga rival de la NFL, y entraron en la NFL con la fusión de 1970.`,
   stadium: `Highmark Stadium (Orchard Park)`,
   stadiumInfo: `Estadio nuevo, estrenado en septiembre de 2026 justo enfrente del antiguo, en el que jugaron más de 50 años. Es descubierto y, con unas 60.000 plazas, el más pequeño de la NFL. Allí nieva muchísimo: es habitual ver a voluntarios quitando nieve de las gradas antes de los partidos de diciembre.`,
@@ -20,11 +20,11 @@ window.TEAMS.push(
   curious: [`Buffalo es una ciudad pequeña con una afición enorme: el equipo es casi una religión local.`, `Josh Allen está casado con la actriz Hailee Steinfeld (se casaron en mayo de 2025).`],
   traditions: [`La Bills Mafia es famosa por saltar sobre mesas plegables en el tailgate (la previa en el aparcamiento) y romperlas.`, `Cuando un rival les ayuda, la afición dona dinero a la fundación de ese jugador: en 2017 inundaron de donaciones la de Andy Dalton por clasificarles para playoffs.`, `Tras cada anotación suena "Shout" y todo el estadio la canta.`],
   famous: [`Hailee Steinfeld (por matrimonio)`],
-  fiction: [],
+  fiction: [`Buffalo '66 (1998): el protagonista acaba en la cárcel por una apuesta perdida a los Bills, que pierden la Super Bowl por un field goal fallado.`],
   rivals: [`mia`, `ne`, `nyj`, `kc`]
 },
 {
-  id: `mia`, name: `Miami Dolphins`, city: `Miami (Florida)`, conf: `AFC`, div: `Este`,
+  id: `mia`, mascot: `T.D., un delfín (por "touchdown").`, name: `Miami Dolphins`, city: `Miami (Florida)`, conf: `AFC`, div: `Este`,
   founded: 1966, origin: `Equipo de expansión de la AFL en 1966.`,
   stadium: `Hard Rock Stadium (Miami Gardens)`,
   stadiumInfo: `Estadio abierto con una gran cubierta que da sombra a casi todas las gradas, porque en septiembre el calor es durísimo. Ha acogido seis Super Bowls y también el Gran Premio de Miami de Fórmula 1, cuyo circuito rodea el estadio.`,
@@ -41,11 +41,11 @@ window.TEAMS.push(
   curious: [`Tyreek Hill, que llegó desde los Chiefs, fue despedido en febrero de 2026 tras una grave lesión de rodilla. Su otro gran receptor, Jaylen Waddle, se fue a los Broncos.`, `Gloria Estefan, Marc Anthony, Jennifer Lopez y las hermanas Williams llegaron a ser accionistas minoritarios del club.`, `En 2026 estrenaron entrenador, Jeff Hafley.`],
   traditions: [`Cuenta la leyenda que los jugadores del equipo de 1972 descorchan champán cada año cuando pierde el último equipo invicto de la temporada.`, `En el estadio suena "Fins", la canción de Jimmy Buffett, y la grada hace el gesto de la aleta con las manos.`],
   famous: [`Jimmy Buffett (fallecido en 2023)`, `Gloria Estefan`],
-  fiction: [`Ace Ventura, detective de mascotas (1994): Jim Carrey busca a Snowflake, el delfín mascota de los Dolphins, y sale Dan Marino haciendo de sí mismo.`],
+  fiction: [`Ace Ventura, detective de mascotas (1994): Jim Carrey busca a Snowflake, el delfín mascota de los Dolphins, y sale Dan Marino haciendo de sí mismo.`, `GTA VI (2026): su ciudad, Vice City, es una parodia de Miami, y su equipo de fútbol americano, los Vice City Manatees, una parodia de los Dolphins con los mismos colores aguamarina.`],
   rivals: [`buf`, `nyj`, `ne`]
 },
 {
-  id: `ne`, name: `New England Patriots`, city: `Foxborough (Massachusetts), cerca de Boston`, conf: `AFC`, div: `Este`,
+  id: `ne`, mascot: `Pat Patriot, un soldado de la Guerra de Independencia, como el logo antiguo.`, name: `New England Patriots`, city: `Foxborough (Massachusetts), cerca de Boston`, conf: `AFC`, div: `Este`,
   founded: 1960, origin: `Fundados en 1960 en la AFL como Boston Patriots; desde 1971 se llaman New England Patriots porque representan a toda la región de Nueva Inglaterra.`,
   stadium: `Gillette Stadium (Foxborough)`,
   stadiumInfo: `Abierto en 2002, con un faro y un puente en uno de los fondos. Está a unos 35 km de Boston.`,
@@ -62,11 +62,11 @@ window.TEAMS.push(
   curious: [`En 2007 ganaron los 16 partidos de liga, pero perdieron la Super Bowl XLII contra los Giants, así que no lograron la temporada perfecta.`, `En la Super Bowl LI remontaron un 28-3 contra Atlanta: la mayor remontada de la historia de la Super Bowl.`, `Su entrenador desde 2025 es Mike Vrabel, que fue linebacker de aquellos Patriots campeones.`],
   traditions: [`Tras cada anotación, un grupo de milicianos vestidos de época dispara mosquetes en el fondo del estadio.`],
   famous: [`Mark Wahlberg`, `Ben Affleck`, `Matt Damon`],
-  fiction: [`Peter Griffin (Padre de familia) es fan de los Patriots.`],
+  fiction: [`Peter Griffin (Padre de familia) es fan de los Patriots.`, `Ted 2 (2015): Tom Brady sale haciendo de sí mismo.`],
   rivals: [`nyj`, `buf`, `mia`, `ind`, `nyg`]
 },
 {
-  id: `nyj`, name: `New York Jets`, city: `Nueva York (juegan en East Rutherford, Nueva Jersey)`, conf: `AFC`, div: `Este`,
+  id: `nyj`, mascot: `No tiene mascota oficial.`, name: `New York Jets`, city: `Nueva York (juegan en East Rutherford, Nueva Jersey)`, conf: `AFC`, div: `Este`,
   founded: 1960, origin: `Nacieron en 1960 en la AFL como New York Titans y en 1963 pasaron a llamarse Jets.`,
   stadium: `MetLife Stadium (East Rutherford, Nueva Jersey)`,
   stadiumInfo: `Lo comparten con los Giants (es uno de los dos estadios compartidos de la liga, junto al SoFi de Los Ángeles). Aunque los dos equipos son "de Nueva York", el estadio está en Nueva Jersey. Cuando juegan los Jets, la iluminación se vuelve verde.`,
@@ -87,7 +87,7 @@ window.TEAMS.push(
   rivals: [`ne`, `mia`, `buf`, `nyg`]
 },
 {
-  id: `bal`, name: `Baltimore Ravens`, city: `Baltimore (Maryland)`, conf: `AFC`, div: `Norte`,
+  id: `bal`, mascot: `Poe, un cuervo con nombre del escritor, y dos cuervos de verdad, Rise y Conquer.`, name: `Baltimore Ravens`, city: `Baltimore (Maryland)`, conf: `AFC`, div: `Norte`,
   founded: 1996, origin: `En 1996 el dueño de los Cleveland Browns, Art Modell, se llevó la plantilla a Baltimore. Cleveland se quedó con el nombre, los colores y la historia de los Browns, y el equipo de Baltimore empezó de cero como Ravens.`,
   stadium: `M&T Bank Stadium`,
   stadiumInfo: `En el centro de Baltimore, al lado del estadio de béisbol de los Orioles.`,
@@ -108,7 +108,7 @@ window.TEAMS.push(
   rivals: [`pit`, `cle`, `cin`]
 },
 {
-  id: `cin`, name: `Cincinnati Bengals`, city: `Cincinnati (Ohio)`, conf: `AFC`, div: `Norte`,
+  id: `cin`, mascot: `Who Dey, un tigre de Bengala.`, name: `Cincinnati Bengals`, city: `Cincinnati (Ohio)`, conf: `AFC`, div: `Norte`,
   founded: 1968, origin: `Los fundó en 1968, en la AFL, Paul Brown, el legendario entrenador que había creado los Cleveland Browns y del que acababan de echar.`,
   stadium: `Paycor Stadium`,
   stadiumInfo: `Junto al río Ohio, en el centro de Cincinnati.`,
@@ -129,7 +129,7 @@ window.TEAMS.push(
   rivals: [`pit`, `cle`, `bal`]
 },
 {
-  id: `cle`, name: `Cleveland Browns`, city: `Cleveland (Ohio)`, conf: `AFC`, div: `Norte`,
+  id: `cle`, mascot: `Chomps, un perro, y Brownie the Elf, un elfo, el símbolo histórico del club.`, name: `Cleveland Browns`, city: `Cleveland (Ohio)`, conf: `AFC`, div: `Norte`,
   founded: 1946, origin: `Nacieron en 1946 en la AAFC, otra liga rival, y entraron en la NFL en 1950. Se llaman así por su primer entrenador, Paul Brown (no por Jim Brown, la gran estrella que llegó después). En 1996 el dueño se llevó la plantilla a Baltimore (los actuales Ravens) y Cleveland estuvo sin equipo hasta 1999, cuando volvieron los "nuevos" Browns con toda la historia del club original.`,
   stadium: `Huntington Bank Field`,
   stadiumInfo: `Junto al lago Erie; hace mucho frío y viento. El equipo tiene previsto mudarse hacia 2029 a un estadio cubierto en Brook Park, a las afueras.`,
@@ -146,11 +146,11 @@ window.TEAMS.push(
   curious: [`Desde su regreso en 1999 han tenido más de 30 quarterbacks titulares distintos.`],
   traditions: [`La "Dawg Pound": la grada de un fondo, donde los aficionados se disfrazan de perro, ladran y llevan huesos de goma.`],
   famous: [`Drew Carey`, `Machine Gun Kelly`],
-  fiction: [`Draft Day (2014): Kevin Costner es el director general de los Browns durante el día del draft.`],
+  fiction: [`Draft Day (2014): Kevin Costner es el director general de los Browns durante el día del draft.`, `Cómo conocí a vuestra madre: Ted Mosby es de Cleveland. Su amigo de la infancia Punchy es un fanático de los Browns, y el estreno de la séptima temporada transcurre en una boda en Cleveland.`],
   rivals: [`pit`, `bal`, `cin`]
 },
 {
-  id: `pit`, name: `Pittsburgh Steelers`, city: `Pittsburgh (Pensilvania)`, conf: `AFC`, div: `Norte`,
+  id: `pit`, mascot: `Steely McBeam, un obrero del acero.`, name: `Pittsburgh Steelers`, city: `Pittsburgh (Pensilvania)`, conf: `AFC`, div: `Norte`,
   founded: 1933, origin: `Fundados en 1933 como Pittsburgh Pirates (como el equipo de béisbol) y rebautizados Steelers en 1940 por la industria del acero de la ciudad.`,
   stadium: `Acrisure Stadium`,
   stadiumInfo: `Antes se llamaba Heinz Field (la marca de kétchup es de Pittsburgh). Está donde se juntan los tres ríos de la ciudad.`,
@@ -164,14 +164,14 @@ window.TEAMS.push(
   history: `En los años 70 ganaron 4 Super Bowls en 6 años con Terry Bradshaw, Franco Harris y la defensa "Steel Curtain" (cortina de acero) de Mean Joe Greene. Con Ben Roethlisberger ganaron dos más (2006 y 2009). Junto a los Patriots, son el equipo con más Super Bowls (6). Son famosos por su estabilidad: entre 1969 y 2025 solo tuvieron tres entrenadores principales (Chuck Noll, Bill Cowher y Mike Tomlin).`,
   legends: [`Terry Bradshaw (QB)`, `Franco Harris (RB)`, `"Mean" Joe Greene (DT)`, `Jack Lambert (LB)`, `Troy Polamalu (S)`, `Ben Roethlisberger (QB)`, `Jerome Bettis (RB)`],
   current: [[`EDGE`, `T.J. Watt`, true, ``], [`WR`, `DK Metcalf`, true, ``], [`CB`, `Jalen Ramsey`, true, ``], [`QB`, `Mason Rudolph`, false, `titular desde que Aaron Rodgers fue despedido`]],
-  curious: [`La "Immaculate Reception" (1972), probablemente la jugada más famosa de la historia de la NFL. Ver la página de historia.`, `La "Rooney Rule", que obliga a entrevistar a candidatos de minorías para puestos de entrenador, lleva el nombre de su antiguo dueño, Dan Rooney.`],
+  curious: [`El español Alejandro Villanueva, de padres gaditanos y criado en Cádiz, fue su left tackle titular y llegó al Pro Bowl. Ver Cultura pop.`, `La "Immaculate Reception" (1972), probablemente la jugada más famosa de la historia de la NFL. Ver la página de historia.`, `La "Rooney Rule", que obliga a entrevistar a candidatos de minorías para puestos de entrenador, lleva el nombre de su antiguo dueño, Dan Rooney.`],
   traditions: [`La "Terrible Towel": una toalla amarilla que agita todo el estadio, inventada en 1975 por el locutor de radio Myron Cope.`, `La canción "Renegade" suena en momentos clave de la defensa en el cuarto cuarto.`],
   famous: [`Michael Keaton`, `Wiz Khalifa (su canción "Black and Yellow" va de los colores de Pittsburgh)`],
-  fiction: [],
+  fiction: [`El caballero oscuro: la leyenda renace (2012): la escena del estadio que explota se rodó en el estadio de los Steelers, con varios jugadores del equipo haciendo de los Gotham Rogues.`],
   rivals: [`bal`, `cle`, `cin`, `ne`]
 },
 {
-  id: `hou`, name: `Houston Texans`, city: `Houston (Texas)`, conf: `AFC`, div: `Sur`,
+  id: `hou`, mascot: `Toro, un toro azul.`, name: `Houston Texans`, city: `Houston (Texas)`, conf: `AFC`, div: `Sur`,
   founded: 2002, origin: `El equipo más joven de la NFL: llegaron en 2002 para devolver el fútbol americano a Houston después de que los Oilers se mudaran a Tennessee en 1997.`,
   stadium: `NRG Stadium`,
   stadiumInfo: `Fue el primer estadio de la NFL con techo retráctil. Ha acogido dos Super Bowls.`,
@@ -192,7 +192,7 @@ window.TEAMS.push(
   rivals: [`ten`, `ind`, `jax`, `dal`]
 },
 {
-  id: `ind`, name: `Indianapolis Colts`, city: `Indianápolis (Indiana)`, conf: `AFC`, div: `Sur`,
+  id: `ind`, mascot: `Blue, un caballo azul.`, name: `Indianapolis Colts`, city: `Indianápolis (Indiana)`, conf: `AFC`, div: `Sur`,
   founded: 1953, origin: `Fundados en 1953 como Baltimore Colts. En 1984 el dueño se los llevó a Indianápolis de noche, en camiones de mudanza, sin avisar a la ciudad. Baltimore no los perdonó nunca.`,
   stadium: `Lucas Oil Stadium`,
   stadiumInfo: `Estadio con techo y una gran ventana retráctil. Indianápolis acoge cada año el "Combine", donde se prueba a los jugadores universitarios antes del draft.`,
@@ -213,7 +213,7 @@ window.TEAMS.push(
   rivals: [`ne`, `hou`, `ten`, `bal`]
 },
 {
-  id: `jax`, name: `Jacksonville Jaguars`, city: `Jacksonville (Florida)`, conf: `AFC`, div: `Sur`,
+  id: `jax`, mascot: `Jaxson de Ville, un jaguar famoso por tirarse en tirolina desde lo alto del estadio.`, name: `Jacksonville Jaguars`, city: `Jacksonville (Florida)`, conf: `AFC`, div: `Sur`,
   founded: 1995, origin: `Equipo de expansión de 1995, que entró a la vez que los Carolina Panthers.`,
   stadium: `EverBank Stadium`,
   stadiumInfo: `Tiene piscinas en una de las gradas, donde algunos aficionados ven el partido en remojo. El estadio está en plena reforma.`,
@@ -234,7 +234,7 @@ window.TEAMS.push(
   rivals: [`ten`, `hou`, `ind`]
 },
 {
-  id: `ten`, name: `Tennessee Titans`, city: `Nashville (Tennessee)`, conf: `AFC`, div: `Sur`,
+  id: `ten`, mascot: `T-Rac, un mapache (el animal del estado de Tennessee).`, name: `Tennessee Titans`, city: `Nashville (Tennessee)`, conf: `AFC`, div: `Sur`,
   founded: 1960, origin: `Nacieron en 1960 en la AFL como Houston Oilers. Se mudaron a Tennessee en 1997 y en 1999 cambiaron el nombre a Titans.`,
   stadium: `Nissan Stadium`,
   stadiumInfo: `Junto al río Cumberland, frente al centro de Nashville. En 2027 se mudan a un nuevo estadio cubierto, también llamado Nissan Stadium, que se está construyendo al lado.`,
@@ -255,7 +255,7 @@ window.TEAMS.push(
   rivals: [`jax`, `hou`, `ind`]
 },
 {
-  id: `den`, name: `Denver Broncos`, city: `Denver (Colorado)`, conf: `AFC`, div: `Oeste`,
+  id: `den`, mascot: `Miles, un caballo, y Thunder, un caballo árabe de verdad que galopa por el campo tras cada touchdown.`, name: `Denver Broncos`, city: `Denver (Colorado)`, conf: `AFC`, div: `Oeste`,
   founded: 1960, origin: `Miembro fundador de la AFL en 1960.`,
   stadium: `Empower Field at Mile High`,
   stadiumInfo: `Está a una milla de altitud (unos 1.600 m); el aire es más fino y los rivales se cansan antes, una ventaja que los Broncos aprovechan.`,
@@ -276,7 +276,7 @@ window.TEAMS.push(
   rivals: [`kc`, `lv`, `lac`]
 },
 {
-  id: `kc`, name: `Kansas City Chiefs`, city: `Kansas City (Misuri)`, conf: `AFC`, div: `Oeste`,
+  id: `kc`, mascot: `K.C. Wolf, un lobo, desde 1989.`, name: `Kansas City Chiefs`, city: `Kansas City (Misuri)`, conf: `AFC`, div: `Oeste`,
   founded: 1960, origin: `Fundados en 1960 por Lamar Hunt como Dallas Texans, uno de los equipos fundadores de la AFL. En 1963 se mudaron a Kansas City y pasaron a llamarse Chiefs.`,
   stadium: `GEHA Field at Arrowhead Stadium`,
   stadiumInfo: `Tiene el récord Guinness de estadio al aire libre más ruidoso del mundo: 142,2 decibelios en 2014. Abrió en 1972. En 2031 se mudarán a un estadio cubierto nuevo, al otro lado de la frontera, en el estado de Kansas.`,
@@ -297,7 +297,7 @@ window.TEAMS.push(
   rivals: [`lv`, `den`, `lac`, `buf`, `phi`]
 },
 {
-  id: `lv`, name: `Las Vegas Raiders`, city: `Las Vegas (Nevada)`, conf: `AFC`, div: `Oeste`,
+  id: `lv`, mascot: `No tiene mascota oficial: los disfraces de su afición hacen ese papel.`, name: `Las Vegas Raiders`, city: `Las Vegas (Nevada)`, conf: `AFC`, div: `Oeste`,
   founded: 1960, origin: `Fundados en 1960 en la AFL como Oakland Raiders. Se mudaron a Los Ángeles (1982-1994), volvieron a Oakland (1995-2019) y desde 2020 están en Las Vegas.`,
   stadium: `Allegiant Stadium`,
   stadiumInfo: `Estadio cubierto, negro y brillante, apodado "la Estrella de la Muerte". Dentro hay una antorcha gigante en honor al antiguo dueño, Al Davis.`,
@@ -318,7 +318,7 @@ window.TEAMS.push(
   rivals: [`kc`, `den`, `lac`, `ne`]
 },
 {
-  id: `lac`, name: `Los Angeles Chargers`, city: `Los Ángeles (California)`, conf: `AFC`, div: `Oeste`,
+  id: `lac`, mascot: `No tiene mascota oficial.`, name: `Los Angeles Chargers`, city: `Los Ángeles (California)`, conf: `AFC`, div: `Oeste`,
   founded: 1960, origin: `Nacieron en Los Ángeles en 1960 (AFL), al año siguiente se mudaron a San Diego, donde jugaron 56 años, y en 2017 volvieron a Los Ángeles.`,
   stadium: `SoFi Stadium (Inglewood)`,
   stadiumInfo: `Lo comparten con los Rams. Es el estadio más caro del mundo, con una pantalla gigante de doble cara colgada del techo. En febrero de 2027 acoge la Super Bowl LXI.`,

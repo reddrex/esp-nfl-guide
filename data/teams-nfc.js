@@ -2,7 +2,7 @@
 window.TEAMS = window.TEAMS || [];
 window.TEAMS.push(
 {
-  id: `dal`, name: `Dallas Cowboys`, city: `Arlington (Texas), junto a Dallas`, conf: `NFC`, div: `Este`,
+  id: `dal`, mascot: `Rowdy, un vaquero.`, name: `Dallas Cowboys`, city: `Arlington (Texas), junto a Dallas`, conf: `NFC`, div: `Este`,
   founded: 1960, origin: `Equipo de expansión de la NFL en 1960.`,
   stadium: `AT&T Stadium (Arlington)`,
   stadiumInfo: `Lo llaman "Jerry World" por el dueño, Jerry Jones. Tiene techo retráctil y una de las pantallas más grandes del mundo, colgada sobre el campo.`,
@@ -23,7 +23,7 @@ window.TEAMS.push(
   rivals: [`phi`, `nyg`, `was`, `sf`]
 },
 {
-  id: `nyg`, name: `New York Giants`, city: `Nueva York (juegan en East Rutherford, Nueva Jersey)`, conf: `NFC`, div: `Este`,
+  id: `nyg`, mascot: `No tiene mascota oficial.`, name: `New York Giants`, city: `Nueva York (juegan en East Rutherford, Nueva Jersey)`, conf: `NFC`, div: `Este`,
   founded: 1925, origin: `Uno de los equipos más antiguos de la liga, fundado en 1925.`,
   stadium: `MetLife Stadium (East Rutherford, Nueva Jersey)`,
   stadiumInfo: `Lo comparten con los Jets. Cuando juegan los Giants, la iluminación es azul.`,
@@ -44,7 +44,7 @@ window.TEAMS.push(
   rivals: [`phi`, `dal`, `was`, `ne`, `nyj`]
 },
 {
-  id: `phi`, name: `Philadelphia Eagles`, city: `Filadelfia (Pensilvania)`, conf: `NFC`, div: `Este`,
+  id: `phi`, mascot: `Swoop, un águila.`, name: `Philadelphia Eagles`, city: `Filadelfia (Pensilvania)`, conf: `NFC`, div: `Este`,
   founded: 1933, origin: `Fundados en 1933.`,
   stadium: `Lincoln Financial Field`,
   stadiumInfo: `Lo llaman "The Linc". Tiene paneles solares y aerogeneradores.`,
@@ -61,11 +61,11 @@ window.TEAMS.push(
   curious: [`Su afición tiene fama de durísima: en 1968 tiraron bolas de nieve a un Papá Noel en el descanso, y el antiguo estadio llegó a tener un juzgado propio para los aficionados detenidos.`, `Taylor Swift es de Pensilvania y su padre es muy fan de los Eagles.`, `Jason Kelce, hermano de Travis, se retiró aquí en 2024; en el desfile de 2018 dio un discurso disfrazado de "mummer".`],
   traditions: [`Su himno, "Fly, Eagles, Fly", y el cántico "E-A-G-L-E-S, EAGLES!".`],
   famous: [`Bradley Cooper`, `Kevin Hart`],
-  fiction: [`El lado bueno de las cosas (2012): el padre del protagonista (Robert De Niro) es un fanático supersticioso de los Eagles.`],
+  fiction: [`El lado bueno de las cosas (2012): el padre del protagonista (Robert De Niro) es un fanático supersticioso de los Eagles.`, `Abbott Elementary: la serie transcurre en Filadelfia y los profesores son fans de los Eagles desde el primer capítulo. En el estreno de la tercera temporada aparecen por videollamada Jalen Hurts, Jason Kelce y Brandon Graham.`, `Colgados en Filadelfia (It's Always Sunny in Philadelphia): la pandilla es de los Eagles, y Jason Kelce hizo un cameo en 2018.`],
   rivals: [`dal`, `nyg`, `was`, `kc`, `pit`]
 },
 {
-  id: `was`, name: `Washington Commanders`, city: `Washington D.C. (juegan en Landover, Maryland)`, conf: `NFC`, div: `Este`,
+  id: `was`, mascot: `Major Tuddy, un cerdo (por "The Hogs", su famosa línea ofensiva de los 80), presentado en 2023.`, name: `Washington Commanders`, city: `Washington D.C. (juegan en Landover, Maryland)`, conf: `NFC`, div: `Este`,
   founded: 1932, origin: `Fundados en 1932 en Boston y mudados a Washington en 1937. Se llamaron Redskins hasta 2020, nombre considerado ofensivo para los nativos americanos; fueron "Washington Football Team" dos años y desde 2022 son los Commanders.`,
   stadium: `Northwest Stadium (Landover, Maryland)`,
   stadiumInfo: `Está a las afueras. El equipo prevé volver a la ciudad hacia 2030, con un estadio nuevo donde estaba el antiguo RFK Stadium.`,
@@ -86,7 +86,7 @@ window.TEAMS.push(
   rivals: [`dal`, `phi`, `nyg`]
 },
 {
-  id: `chi`, name: `Chicago Bears`, city: `Chicago (Illinois)`, conf: `NFC`, div: `Norte`,
+  id: `chi`, mascot: `Staley Da Bear, un oso (por los Decatur Staleys, el nombre original del club).`, name: `Chicago Bears`, city: `Chicago (Illinois)`, conf: `NFC`, div: `Norte`,
   founded: 1920, origin: `Fundados en 1920 por George Halas como Decatur Staleys (equipo de una fábrica de almidón). Se mudaron a Chicago en 1921 y en 1922 pasaron a ser los Bears. Son miembros fundadores de la liga.`,
   stadium: `Soldier Field`,
   stadiumInfo: `El estadio más antiguo de la NFL (1924), con columnas griegas por fuera y una cubierta moderna metida dentro, junto al lago Míchigan. El frío y el viento en diciembre son legendarios.`,
@@ -107,7 +107,7 @@ window.TEAMS.push(
   rivals: [`gb`, `det`, `min`]
 },
 {
-  id: `det`, name: `Detroit Lions`, city: `Detroit (Míchigan)`, conf: `NFC`, div: `Norte`,
+  id: `det`, mascot: `Roary, un león.`, name: `Detroit Lions`, city: `Detroit (Míchigan)`, conf: `NFC`, div: `Norte`,
   founded: 1930, origin: `Fundados en 1930 como Portsmouth Spartans (Ohio) y mudados a Detroit en 1934.`,
   stadium: `Ford Field`,
   stadiumInfo: `Estadio cubierto en el centro de Detroit, construido en parte dentro de un antiguo almacén de ladrillo. El club es de la familia Ford desde 1963.`,
@@ -128,7 +128,7 @@ window.TEAMS.push(
   rivals: [`gb`, `chi`, `min`]
 },
 {
-  id: `gb`, name: `Green Bay Packers`, city: `Green Bay (Wisconsin)`, conf: `NFC`, div: `Norte`,
+  id: `gb`, mascot: `No tiene mascota oficial: los "cheeseheads" de la grada son su imagen.`, name: `Green Bay Packers`, city: `Green Bay (Wisconsin)`, conf: `NFC`, div: `Norte`,
   founded: 1919, origin: `Fundados en 1919 por Curly Lambeau con dinero de una empresa empacadora de carne (de ahí "Packers"). Entraron en la NFL en 1921.`,
   stadium: `Lambeau Field`,
   stadiumInfo: `Un templo del fútbol americano, abierto en 1957 y apodado "la tundra helada". La lista de espera para tener abono de temporada es de décadas; la gente deja su puesto en herencia.`,
@@ -149,7 +149,7 @@ window.TEAMS.push(
   rivals: [`chi`, `min`, `det`, `dal`]
 },
 {
-  id: `min`, name: `Minnesota Vikings`, city: `Mineápolis (Minnesota)`, conf: `NFC`, div: `Norte`,
+  id: `min`, mascot: `Viktor the Viking, un vikingo.`, name: `Minnesota Vikings`, city: `Mineápolis (Minnesota)`, conf: `NFC`, div: `Norte`,
   founded: 1961, origin: `Equipo de expansión de 1961. El nombre homenajea a los muchos descendientes de escandinavos de Minnesota.`,
   stadium: `U.S. Bank Stadium`,
   stadiumInfo: `Estadio cubierto de cristal y zinc oscuro, con forma que recuerda a la proa de un barco vikingo.`,
@@ -170,7 +170,7 @@ window.TEAMS.push(
   rivals: [`gb`, `chi`, `det`]
 },
 {
-  id: `atl`, name: `Atlanta Falcons`, city: `Atlanta (Georgia)`, conf: `NFC`, div: `Sur`,
+  id: `atl`, mascot: `Freddie Falcon, un halcón.`, name: `Atlanta Falcons`, city: `Atlanta (Georgia)`, conf: `NFC`, div: `Sur`,
   founded: 1966, origin: `Equipo de expansión de 1966.`,
   stadium: `Mercedes-Benz Stadium`,
   stadiumInfo: `Tiene un techo retráctil que se abre como el diafragma de una cámara de fotos. Es famoso por sus precios baratos de comida y bebida. Acogerá la Super Bowl LXII en 2028.`,
@@ -191,7 +191,7 @@ window.TEAMS.push(
   rivals: [`no`, `car`, `tb`]
 },
 {
-  id: `car`, name: `Carolina Panthers`, city: `Charlotte (Carolina del Norte)`, conf: `NFC`, div: `Sur`,
+  id: `car`, mascot: `Sir Purr, una pantera.`, name: `Carolina Panthers`, city: `Charlotte (Carolina del Norte)`, conf: `NFC`, div: `Sur`,
   founded: 1995, origin: `Equipo de expansión de 1995, a la vez que los Jaguars. Representa a las dos Carolinas.`,
   stadium: `Bank of America Stadium`,
   stadiumInfo: `En el centro de Charlotte, con grandes estatuas de panteras en las entradas.`,
@@ -212,7 +212,7 @@ window.TEAMS.push(
   rivals: [`atl`, `no`, `tb`]
 },
 {
-  id: `no`, name: `New Orleans Saints`, city: `Nueva Orleans (Luisiana)`, conf: `NFC`, div: `Sur`,
+  id: `no`, mascot: `Gumbo, un perro San Bernardo, y Sir Saint, un santo con casco.`, name: `New Orleans Saints`, city: `Nueva Orleans (Luisiana)`, conf: `NFC`, div: `Sur`,
   founded: 1967, origin: `Equipo de expansión de 1967. El nombre viene de la canción de jazz "When the Saints Go Marching In".`,
   stadium: `Caesars Superdome`,
   stadiumInfo: `Estadio cubierto gigante. Tras el huracán Katrina (2005) sirvió de refugio para miles de personas y quedó destrozado; su reapertura en 2006 fue un símbolo de la recuperación de la ciudad.`,
@@ -233,7 +233,7 @@ window.TEAMS.push(
   rivals: [`atl`, `tb`, `car`]
 },
 {
-  id: `tb`, name: `Tampa Bay Buccaneers`, city: `Tampa (Florida)`, conf: `NFC`, div: `Sur`,
+  id: `tb`, mascot: `Captain Fear, un pirata.`, name: `Tampa Bay Buccaneers`, city: `Tampa (Florida)`, conf: `NFC`, div: `Sur`,
   founded: 1976, origin: `Equipo de expansión de 1976, a la vez que los Seahawks.`,
   stadium: `Raymond James Stadium`,
   stadiumInfo: `Tiene un barco pirata de tamaño real en un fondo que dispara cañonazos cada vez que el equipo anota.`,
@@ -254,7 +254,7 @@ window.TEAMS.push(
   rivals: [`no`, `atl`, `car`, `gb`]
 },
 {
-  id: `ari`, name: `Arizona Cardinals`, city: `Glendale (Arizona), junto a Phoenix`, conf: `NFC`, div: `Oeste`,
+  id: `ari`, mascot: `Big Red, un cardenal.`, name: `Arizona Cardinals`, city: `Glendale (Arizona), junto a Phoenix`, conf: `NFC`, div: `Oeste`,
   founded: 1898, origin: `La franquicia en activo más antigua del fútbol americano profesional: nació en 1898 en Chicago como Morgan Athletic Club y fue miembro fundador de la NFL en 1920. Se mudaron a St. Louis en 1960 y a Arizona en 1988.`,
   stadium: `State Farm Stadium (Glendale)`,
   stadiumInfo: `Tiene techo retráctil y un césped natural que se saca entero fuera del estadio, sobre raíles, para que le dé el sol.`,
@@ -275,7 +275,7 @@ window.TEAMS.push(
   rivals: [`sea`, `lar`, `sf`]
 },
 {
-  id: `lar`, name: `Los Angeles Rams`, city: `Los Ángeles (California)`, conf: `NFC`, div: `Oeste`,
+  id: `lar`, mascot: `Rampage, un carnero.`, name: `Los Angeles Rams`, city: `Los Ángeles (California)`, conf: `NFC`, div: `Oeste`,
   founded: 1936, origin: `Fundados en 1936 en Cleveland. En 1946 se mudaron a Los Ángeles (fueron el primer equipo profesional de la costa oeste), en 1995 a St. Louis y en 2016 volvieron a Los Ángeles.`,
   stadium: `SoFi Stadium (Inglewood)`,
   stadiumInfo: `Lo comparten con los Chargers. Lo hizo construir el dueño de los Rams, Stan Kroenke (también dueño del Arsenal). En febrero de 2027 acoge la Super Bowl LXI.`,
@@ -296,7 +296,7 @@ window.TEAMS.push(
   rivals: [`sf`, `sea`, `ari`]
 },
 {
-  id: `sf`, name: `San Francisco 49ers`, city: `Santa Clara (California), en la bahía de San Francisco`, conf: `NFC`, div: `Oeste`,
+  id: `sf`, mascot: `Sourdough Sam, un buscador de oro (por la fiebre del oro de 1849).`, name: `San Francisco 49ers`, city: `Santa Clara (California), en la bahía de San Francisco`, conf: `NFC`, div: `Oeste`,
   founded: 1946, origin: `Nacieron en 1946 en la AAFC y entraron en la NFL en 1950. El nombre homenajea a los buscadores de oro de la fiebre de 1849.`,
   stadium: `Levi's Stadium (Santa Clara)`,
   stadiumInfo: `En pleno Silicon Valley, a unos 70 km de San Francisco. Acogió la Super Bowl 50 y la LX (febrero de 2026).`,
@@ -310,14 +310,14 @@ window.TEAMS.push(
   history: `En los 80 el entrenador Bill Walsh inventó la "West Coast Offense", un ataque de pases cortos y precisos que hoy usa media liga. Con Joe Montana y Jerry Rice, el mejor receptor de la historia, ganaron 4 Super Bowls en 9 años, y una quinta con Steve Young en 1995. Su QB actual, Brock Purdy, fue el último elegido de todo el draft de 2022 (el "Mr. Irrelevant") y acabó siendo titular.`,
   legends: [`Joe Montana (QB)`, `Jerry Rice (WR)`, `Steve Young (QB)`, `Ronnie Lott (S)`, `Bill Walsh (entrenador)`, `Patrick Willis (LB)`, `Frank Gore (RB)`],
   current: [[`QB`, `Brock Purdy`, true, ``], [`RB`, `Christian McCaffrey`, true, ``], [`TE`, `George Kittle`, true, ``], [`EDGE`, `Nick Bosa`, true, ``], [`WR`, `Mike Evans`, false, `llegó desde los Buccaneers`]],
-  curious: [`"The Catch" (1982): Montana a Dwight Clark en el último minuto contra los Cowboys. Ver la página de historia.`, `Tom Brady se crio en la bahía y, de niño, estuvo en la grada el día de "The Catch".`, `Christian McCaffrey está casado con Olivia Culpo, Miss Universo 2012.`],
+  curious: [`"The Catch" (1982): Montana a Dwight Clark en el último minuto contra los Cowboys. Ver la página de historia.`, `Tom Brady se crio en la bahía y, de niño, estuvo en la grada el día de "The Catch".`, `Christian McCaffrey está casado con Olivia Culpo, Miss Universo 2012.`, `El bisabuelo de Nick Bosa fue Tony Accardo, jefe de la mafia de Chicago. Ver Cultura pop.`],
   traditions: [],
   famous: [],
   fiction: [],
   rivals: [`sea`, `lar`, `dal`, `gb`]
 },
 {
-  id: `sea`, name: `Seattle Seahawks`, city: `Seattle (Washington)`, conf: `NFC`, div: `Oeste`,
+  id: `sea`, mascot: `Blitz y Boom, un pájaro y un perro, y Taima, un halcón de verdad que sale volando delante del equipo.`, name: `Seattle Seahawks`, city: `Seattle (Washington)`, conf: `NFC`, div: `Oeste`,
   founded: 1976, origin: `Equipo de expansión de 1976. Jugaron en la AFC de 1977 a 2001 y desde 2002 están en la NFC.`,
   stadium: `Lumen Field`,
   stadiumInfo: `Diseñado para que el sonido rebote hacia el campo: es de los más ruidosos del mundo. En 2011 la afición celebró una carrera de Marshawn Lynch con tanta fuerza que un sismógrafo cercano registró un pequeño "terremoto" (el "Beast Quake").`,
