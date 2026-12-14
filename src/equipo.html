@@ -1,5 +1,7 @@
 <!-- title: Equipo | Ficha de un equipo de la NFL. -->
 <div id="team"></div>
+<script src="data/depth.js"></script>
+<script src="data/lineups.js"></script>
 <script data-page>
 (function () {
   const id = new URLSearchParams(location.search).get('id') || 'buf';
@@ -41,6 +43,8 @@
     <p class="muted"><span class="star">★</span> = muy conocido y muy bueno.</p>
     <p><a href="enfrentamiento.html?a=${t.id}&b=${t.rivals[0]}">Ver todos sus titulares sobre el campo →</a></p>
 
+    <p><a href="#depth">Ver la plantilla completa por puestos (RB1, RB2, RB3...) ↓</a></p>
+
     ${sec('Leyendas del equipo', list(t.legends))}
 
     <h2>Super Bowls y títulos</h2>
@@ -60,6 +64,11 @@
     ${sec('Tradiciones y cánticos', t.traditions.length ? list(t.traditions) : '')}
     ${sec('Famosos que lo apoyan', t.famous.length ? list(t.famous) : '')}
     ${sec('En la ficción', t.fiction.length ? list(t.fiction) : '')}
+
+<h2 id="depth">Plantilla por puestos (depth chart)</h2>
+    <p>El <b>depth chart</b> ordena a los jugadores de cada puesto: el 1º es el titular (por ejemplo, el <b>RB1</b>), el 2º es el primer suplente (<b>RB2</b>) y así sucesivamente. Cuando el titular se lesiona, entra el siguiente. Los receptores aparecen en tres filas porque juegan tres a la vez: el X, el Z y el del slot (ver <a href="jugadas.html#receptores">Jugadas</a>).</p>
+    <p class="muted">Según ESPN, diciembre de 2026. Cambia cada semana por lesiones y decisiones del entrenador.</p>
+    ${NFL.depthHTML(t.id)}
 
     <h2>Rivales</h2>
     <div class="grid g2">${t.rivals.map(r => NFL.link(NFL.team(r))).join('')}</div>

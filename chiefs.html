@@ -22,7 +22,7 @@
   </div>
 </section>
 <main class="wrap narrow">
-  <div class="toc"><b>En esta página:</b> <a href="#datos">Datos</a> <a href="#historia">Historia</a> <a href="#dinastia">La dinastía Mahomes</a> <a href="#personajes">Personajes</a> <a href="#swift">Kelce y Taylor Swift</a> <a href="#plantilla">Plantilla 2026</a> <a href="#arrowhead">Arrowhead</a> <a href="#tradiciones">Tradiciones</a> <a href="#leyendas">Leyendas</a> <a href="#rivales">Rivales</a> <a href="#curiosidades">Curiosidades</a></div>
+  <div class="toc"><b>En esta página:</b> <a href="#datos">Datos</a> <a href="#historia">Historia</a> <a href="#dinastia">La dinastía Mahomes</a> <a href="#personajes">Personajes</a> <a href="#swift">Kelce y Taylor Swift</a> <a href="#plantilla">Plantilla 2026</a> <a href="#depth">Depth chart</a> <a href="#arrowhead">Arrowhead</a> <a href="#tradiciones">Tradiciones</a> <a href="#leyendas">Leyendas</a> <a href="#rivales">Rivales</a> <a href="#curiosidades">Curiosidades</a></div>
 
   <div class="facts" id="datos">
     <div class="fact"><b>Ciudad</b><span>Kansas City (Misuri)</span></div>
@@ -117,6 +117,10 @@
   <p class="muted">Los números entre paréntesis son los de la camiseta.</p>
   <p><a href="enfrentamiento.html?a=kc&b=lv">Ver los 22 titulares sobre el campo →</a></p>
 
+  <h2 id="depth">Plantilla completa por puestos (depth chart)</h2>
+  <p>El 1º de cada fila es el titular (por ejemplo, el <b>RB1</b>), el 2º es el primer suplente (<b>RB2</b>), etc. Según ESPN, diciembre de 2026.</p>
+  <div id="kcdepth"></div>
+
   <h2 id="arrowhead">Arrowhead: el estadio más ruidoso del mundo</h2>
   <p>El 29 de septiembre de 2014, en un partido contra los Patriots, la afición de los Chiefs alcanzó <b>142,2 decibelios</b>, récord Guinness de estadio al aire libre más ruidoso del mundo. Para hacerse una idea: es más que el despegue de un avión a pocos metros. En Arrowhead el ruido se usa como arma: cuando ataca el rival, la grada grita para que sus jugadores no oigan las jugadas y cometan faltas de salida.</p>
   <p>Arrowhead abrió en 1972, tiene unas 76.000 plazas y sigue siendo uno de los estadios más queridos de la liga pese a ser de los más antiguos. En verano de 2026 acogió partidos del Mundial de fútbol.</p>
@@ -168,7 +172,11 @@
   </ul>
   <p style="margin-top:30px"><a href="equipos.html">← Volver a los equipos</a></p>
 </main>
+<script src="data/depth.js"></script>
+<script src="data/lineups.js"></script>
+
 
 <script src="assets/app.js"></script>
+<script>document.getElementById('kcdepth').innerHTML = NFL.depthHTML('kc');</script>
 </body>
 </html>

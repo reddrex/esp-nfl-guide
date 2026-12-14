@@ -9,6 +9,7 @@
     ['jugadas.html', 'Jugadas'],
     ['equipos.html', 'Equipos'],
     ['enfrentamiento.html', 'Enfrentamiento'],
+    ['ver-partido.html', 'Ver un partido'],
     ['chiefs.html', 'Chiefs'],
     ['mapa.html', 'Mapa'],
     ['historia.html', 'Historia'],
@@ -67,4 +68,32 @@ window.NFL = {
   href(t) { return t.id === 'kc' ? 'chiefs.html' : `equipo.html?id=${t.id}`; },
   star(on) { return on ? ' <span class="star" title="Jugador muy conocido y muy bueno">★</span>' : ''; },
   DIVS: ['Este', 'Norte', 'Sur', 'Oeste']
+};
+
+// ---- Depth chart (plantilla por puestos) ----
+NFL.POSNAMES = {
+  QB:'Quarterback', RB:'Running back', WR:'Receptor', TE:'Tight end', FB:'Fullback',
+  LT:'Tackle izquierdo', LG:'Guard izquierdo', C:'Center', RG:'Guard derecho', RT:'Tackle derecho',
+  LDE:'Defensive end izq.', RDE:'Defensive end der.', LDT:'Defensive tackle izq.', RDT:'Defensive tackle der.', NT:'Nose tackle',
+  WLB:'Linebacker "weak"', SLB:'Linebacker "strong"', MLB:'Linebacker central', LILB:'Linebacker interior izq.', RILB:'Linebacker interior der.',
+  LCB:'Cornerback izq.', RCB:'Cornerback der.', SS:'Strong safety', FS:'Free safety', NB:'Nickel back',
+  PK:'Kicker', P:'Punter', H:'Holder', PR:'Retornador de punts', KR:'Retornador de kickoffs', LS:'Long snapper'
+};
+NFL.STATUS = { O:['No juega','#ff4d4d'], D:['Duda','#ff9f1c'], Q:['Duda','#ffd23f'], IR:['Lesionado (IR)','#b69cff'], SUSP:['Sancionado','#ff7aa8'] };
+NFL.depthHTML = function (id) {
+  const rows = (window.DEPTH || {})[id];
+  if (!rows) return '';
+  const stars = new Set(window.STARS || []);
+  const OFF = ['QB','RB','WR','TE','FB','LT','LG','C','RG','RT'], ST = ['PK','P','H','PR','KR','LS'];
+  const groups = [['Ataque', r => OFF.includes(r[0])], ['Defensa', r => !OFF.includes(r[0]) && !ST.includes(r[0])], ['Equipos especiales', r => ST.includes(r[0])]];
+  const cell = ([n, s]) => `<b>${n}</b>${stars.has(n) ? ' <span class="star">★</span>' : ''}${s ? ` <span class="pill" style="background:${NFL.STATUS[s][1]};font-size:.7rem;padding:0 6px">${NFL.STATUS[s][0]}</span>` : ''}`;
+  let wr = 0;
+  return groups.map(([title, f]) => {
+    const rs = rows.filter(f);
+    return `<h3>${title}</h3><div class="table-wrap"><table class="depth"><thead><tr><th>Puesto</th><th>1º (titular)</th><th>2º</th><th>3º</th><th>4º</th></tr></thead><tbody>` +
+      rs.map(([pos, pl]) => {
+        const lab = pos === 'WR' ? `WR (${['X','Z','slot'][wr++] || ''})` : pos;
+        return `<tr><td class="num"><span class="pos">${lab}</span><br><small>${NFL.POSNAMES[pos] || ''}</small></td>${[0,1,2,3].map(i => `<td>${pl[i] ? cell(pl[i]) : ''}</td>`).join('')}</tr>`;
+      }).join('') + `</tbody></table></div>`;
+  }).join('');
 };

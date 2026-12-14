@@ -172,3 +172,5 @@ details summary{cursor:pointer;font-weight:700}
 .brand span{white-space:nowrap}
 svg [font-family="Space Grotesk"]{font-family:'Space Grotesk',sans-serif}
 svg [font-family="Archivo Black"]{font-family:'Archivo Black',sans-serif}
+table.depth td{min-width:120px}
+table.depth td:first-child{min-width:110px}
