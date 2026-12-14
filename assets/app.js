@@ -6,6 +6,7 @@
     ['temporada.html', 'Temporada y Super Bowl'],
     ['reglas.html', 'Reglas y campo'],
     ['posiciones.html', 'Posiciones'],
+    ['jugadas.html', 'Jugadas'],
     ['equipos.html', 'Equipos'],
     ['enfrentamiento.html', 'Enfrentamiento'],
     ['chiefs.html', 'Chiefs'],

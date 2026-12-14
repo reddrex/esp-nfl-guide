@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jugadas y formaciones · Guía NFL</title>
+<meta name="description" content="Personnel, formaciones de ataque y defensa, tipos de pase, rutas de los receptores, coberturas y carreras del fútbol americano, con esquemas.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 40'%3E%3Cellipse cx='32' cy='20' rx='30' ry='18' fill='%238a4b22'/%3E%3Cpath d='M14 20h36M24 16v8M32 16v8M40 16v8' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+
+<script src="data/teams-afc.js"></script>
+<script src="data/teams-nfc.js"></script>
+</head>
+<body>
+<section class="hero"><div class="wrap">
+  <p class="kicker">Nivel 2</p>
+  <h1>Jugadas y formaciones</h1>
+  <p>Cuando ya sabes qué es un down y quién es el quarterback, lo siguiente es entender qué está intentando cada equipo en cada jugada. Aquí está el vocabulario táctico que usan los comentaristas.</p>
+</div></section>
+<main class="wrap">
+  <div class="toc"><b>En esta página:</b> <a href="#personnel">Personnel</a> <a href="#formaciones">Formaciones de ataque</a> <a href="#receptores">Colocación de los receptores</a> <a href="#pases">Tipos de pase</a> <a href="#rutas">Rutas</a> <a href="#conceptos">Conceptos de pase</a> <a href="#carreras">Carreras</a> <a href="#defensa">Personnel defensivo</a> <a href="#coberturas">Coberturas</a></div>
+
+  <div class="tip"><b>Leyenda de los esquemas:</b> el ataque va en rojo y avanza hacia arriba; la defensa, en azul. La línea azul horizontal es la línea de scrimmage.</div>
+
+  <h2 id="personnel">Personnel: quién sale al campo</h2>
+  <p>Antes de cada jugada, el ataque decide qué <b>11 jugadores</b> salen. Siempre hay 5 linieros y un quarterback; lo que cambia son los otros 5, que se reparten entre <b>running backs (RB)</b>, <b>tight ends (TE)</b> y <b>receptores (WR)</b>. Esa combinación se llama <i>personnel</i> y se nombra con <b>dos cifras</b>:</p>
+  <div class="note" style="font-size:1.1rem"><b>Primera cifra</b> = número de running backs · <b>Segunda cifra</b> = número de tight ends · <b>Receptores</b> = lo que falte hasta 5.<br>Ejemplo: <b>"12 personnel"</b> (se lee "one-two", no "doce") = 1 RB, 2 TE y 2 WR.</div>
+  <div class="table-wrap"><table>
+    <tr><th>Personnel</th><th>RB</th><th>TE</th><th>WR</th><th>Para qué se usa</th></tr>
+    <tr><td><b>11</b></td><td>1</td><td>1</td><td>3</td><td>La más usada de la NFL, más de la mitad de las jugadas. Equilibrada: sirve para pasar y para correr.</td></tr>
+    <tr><td><b>12</b></td><td>1</td><td>2</td><td>2</td><td>La segunda más común. Con dos tight ends el ataque puede bloquear más fuerte o mandar más receptores grandes. Ideal si tus tight ends son buenos (los Chiefs con Kelce la usan mucho).</td></tr>
+    <tr><td><b>21</b></td><td>2</td><td>1</td><td>2</td><td>Con fullback: más potencia para correr. Los 49ers son de los pocos que la usan a menudo.</td></tr>
+    <tr><td><b>13</b></td><td>1</td><td>3</td><td>1</td><td>Mucho bloqueo: para correr cerca de la end zone o para gastar tiempo al final.</td></tr>
+    <tr><td><b>22</b></td><td>2</td><td>2</td><td>1</td><td>Formación pesada para jugadas cortas, como un 3º y 1.</td></tr>
+    <tr><td><b>10</b></td><td>1</td><td>0</td><td>4</td><td>Muchos receptores: para pasar y abrir el campo.</td></tr>
+    <tr><td><b>00</b></td><td>0</td><td>0</td><td>5</td><td>Cinco receptores y nadie para proteger al QB más que la línea: todo pase.</td></tr>
+  </table></div>
+  <p><b>¿Por qué importa?</b> Porque la defensa elige a sus jugadores en función del personnel del ataque. Si el ataque saca 3 receptores, la defensa sacará un tercer cornerback (ver <a href="#defensa">personnel defensivo</a>). Muchos ataques buscan precisamente lo contrario: sacar jugadores pesados y luego pasar, o sacar receptores y luego correr contra una defensa ligera.</p>
+
+  <h2 id="formaciones">Formaciones de ataque</h2>
+  <p>La formación es <b>dónde se colocan</b> esos jugadores. Lo primero que se mira es dónde está el quarterback:</p>
+  <div class="grid g2" id="fq"></div>
+  <p>Y después, dónde está el resto del <i>backfield</i> (los que están detrás de la línea):</p>
+  <div class="grid g2" id="fb"></div>
+
+  <h2 id="receptores">Colocación de los receptores</h2>
+  <p>Los receptores también tienen nombre según dónde se ponen. Los comentaristas hablan del lado "fuerte" (el que tiene más jugadores, o el tight end) y del lado "débil".</p>
+  <div class="grid g2" id="fr"></div>
+  <ul class="clean">
+    <li><b>X, Y, Z</b>: nombres clásicos de los receptores. El <b>X</b> es el receptor abierto que se coloca pegado a la línea (en el lado contrario al tight end); el <b>Z</b>, el receptor abierto que se coloca un paso por detrás de la línea; y el <b>Y</b> suele ser el tight end. El de la ranura, entre el liniero y el receptor de fuera, es el <b>slot</b>.</li>
+    <li><b>Motion</b>: un jugador se mueve de lado antes del snap. Sirve para descubrir si la defensa está en marcaje individual (si un defensor le sigue, es individual) y para ganar ventaja al arrancar. En los últimos años el <b>jet motion</b> (el receptor cruza corriendo justo antes del snap) está por todas partes.</li>
+    <li><b>Shift</b>: varios jugadores cambian de posición a la vez antes de la jugada y luego se quedan quietos un segundo.</li>
+  </ul>
+
+  <h2 id="pases">Tipos de pase</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Por distancia</h3><ul class="clean">
+      <li><b>Corto</b> (menos de 10 yardas): seguros y rápidos. Suelen buscar que el receptor gane yardas corriendo después (YAC).</li>
+      <li><b>Medio</b> (10 a 20 yardas): los más difíciles, porque se lanzan entre linebackers y safeties.</li>
+      <li><b>Profundo</b> o <b>deep shot</b> (20 o más): los pases largos que levantan al estadio. Arriesgados pero con premio.</li>
+    </ul></div>
+    <div class="card"><h3>Por trayectoria</h3><ul class="clean">
+      <li><b>Bala</b> (<i>bullet</i>, <i>fastball</i>): fuerte y recto, para meterlo entre defensores.</li>
+      <li><b>Con toque</b> (<i>touch</i>): en globo, para que caiga por encima de un defensor y delante de otro.</li>
+      <li><b>Back-shoulder</b>: lanzado a propósito por detrás del receptor, hacia su hombro de atrás, para que se gire y lo atrape mientras el defensor sigue corriendo hacia delante.</li>
+    </ul></div>
+    <div class="card"><h3>Pases con truco</h3><ul class="clean">
+      <li><b>Play action</b>: el QB finge que le da el balón al running back y luego lanza. Los defensores dan un paso hacia delante para frenar la carrera y se quedan atrás los receptores.</li>
+      <li><b>RPO</b> (<i>run-pass option</i>): el QB decide <b>después</b> del snap si da el balón al RB o lanza, según lo que haga un defensor concreto. Es una jugada de carrera y de pase a la vez.</li>
+      <li><b>Bootleg / rollout</b>: el QB sale corriendo hacia un lado (a menudo tras un play action) y lanza en movimiento.</li>
+      <li><b>Flea flicker</b>: el QB le da el balón al RB, que se lo devuelve hacia atrás, y entonces el QB lanza largo.</li>
+    </ul></div>
+    <div class="card"><h3>Pases detrás de la línea</h3><ul class="clean">
+      <li><b>Screen</b>: un pase corto a un jugador que tiene linieros delante para abrirle camino. Funciona contra defensas que atacan mucho al QB, porque se pasan de largo. Hay screen al running back, al receptor (<i>WR screen</i>, <i>bubble screen</i>) y al tight end.</li>
+      <li><b>Shovel pass</b>: un pase corto empujando el balón con la mano, casi como una entrega.</li>
+      <li><b>Lateral / pitch</b>: un pase hacia atrás o hacia el lado. No cuenta como pase: se puede hacer en cualquier momento, cuantas veces se quiera, pero si cae al suelo es un balón suelto (fumble).</li>
+    </ul></div>
+    <div class="card"><h3>Pases de emergencia</h3><ul class="clean">
+      <li><b>Check-down</b>: cuando los receptores principales están cubiertos, el QB se conforma con un pase corto y seguro al RB o al TE.</li>
+      <li><b>Throw-away</b>: tirar el balón fuera del campo para no sufrir un sack. Es legal si el QB ha salido de la zona de los linieros y el balón supera la línea de scrimmage; si no, es <i>intentional grounding</i> (falta).</li>
+      <li><b>Hail Mary</b>: pase larguísimo a la end zone en la última jugada, con todos los receptores allí, "rezando".</li>
+    </ul></div>
+    <div class="card"><h3>Los tiempos del QB</h3><p>Los pases van ligados a los pasos que da el QB hacia atrás (el <b>drop</b>): <b>3 pasos</b> para pases cortos y rápidos, <b>5 pasos</b> para los medios y <b>7 pasos</b> para los largos. En shotgun los pasos se reducen, pero la idea es la misma: cuanto más larga la ruta, más tiempo tiene que aguantar la línea.</p></div>
+  </div>
+
+  <h2 id="rutas">Las rutas: el "route tree"</h2>
+  <p>Cada receptor corre un camino pactado, la <b>ruta</b>. Las básicas se organizan en el llamado <b>árbol de rutas</b>, numeradas del 1 al 9. Los pares suelen ir hacia el centro del campo y los impares hacia la banda (aunque cada equipo usa su propio sistema).</p>
+  <div class="diagram" id="tree"></div>
+  <div class="table-wrap"><table>
+    <tr><th>Nº</th><th>Ruta</th><th>Cómo es</th></tr>
+    <tr><td>1</td><td><b>Flat</b></td><td>Muy corta, hacia la banda. Para recibir rápido con espacio.</td></tr>
+    <tr><td>2</td><td><b>Slant</b></td><td>Tres pasos y corte en diagonal hacia dentro. Rápida y muy difícil de defender.</td></tr>
+    <tr><td>3</td><td><b>Comeback</b></td><td>Profunda hacia delante (unas 15 yardas) y vuelta hacia atrás y hacia la banda.</td></tr>
+    <tr><td>4</td><td><b>Curl / hook</b></td><td>Unas 10-12 yardas y el receptor se para y se gira hacia el QB.</td></tr>
+    <tr><td>5</td><td><b>Out</b></td><td>Unas 10 yardas y corte de 90 grados hacia la banda.</td></tr>
+    <tr><td>6</td><td><b>Dig / in</b></td><td>Unas 12 yardas y corte de 90 grados hacia el centro.</td></tr>
+    <tr><td>7</td><td><b>Corner</b></td><td>Unas 12 yardas y diagonal profunda hacia la esquina de la end zone.</td></tr>
+    <tr><td>8</td><td><b>Post</b></td><td>Unas 12 yardas y diagonal profunda hacia el centro, hacia los palos (los "posts").</td></tr>
+    <tr><td>9</td><td><b>Go / fly / fade</b></td><td>Recto hacia delante a toda velocidad. El pase largo por excelencia. El "fade" es la versión con un pase en globo hacia la esquina.</td></tr>
+  </table></div>
+  <p><b>Otras rutas que oirás:</b> <b>drag</b> o <b>shallow</b> (cruza el campo en horizontal a poca profundidad), <b>seam</b> (recto hacia delante por el centro, típica de tight ends), <b>wheel</b> (el running back sale hacia la banda y gira hacia arriba), <b>stick</b> (5-6 yardas y se para), <b>whip</b> (finge ir hacia dentro y sale hacia fuera) y las de doble movimiento como <b>sluggo</b> (slant y luego go) o <b>out-and-up</b>, para engañar al defensor.</p>
+
+  <h2 id="conceptos">Conceptos de pase</h2>
+  <p>Las rutas se combinan para poner a un defensor en un dilema: si cubre a uno, deja libre a otro. Estas combinaciones se llaman <b>conceptos</b>:</p>
+  <div class="grid g3">
+    <div class="card"><h3>Mesh</h3><p>Dos receptores cruzan por el centro a poca profundidad en direcciones opuestas, casi rozándose. En marcaje individual, los defensores se chocan entre sí.</p></div>
+    <div class="card"><h3>Smash</h3><p>Un receptor hace una ruta corta (hitch) y el de dentro se va a la esquina (corner). Si el cornerback se queda corto, pase a la esquina; si se va atrás, pase corto.</p></div>
+    <div class="card"><h3>Flood / sail</h3><p>Tres receptores a tres alturas distintas en el mismo lado del campo. La defensa no tiene suficientes jugadores en esa zona.</p></div>
+    <div class="card"><h3>Four verticals</h3><p>Cuatro receptores corren recto hacia delante. Los safeties no pueden cubrir a todos en profundidad.</p></div>
+    <div class="card"><h3>Levels</h3><p>Dos o tres receptores cortan hacia dentro a distintas profundidades, unos encima de otros. El QB lee de abajo arriba.</p></div>
+    <div class="card"><h3>Stick</h3><p>Un concepto corto y seguro para terceros downs: una ruta de 5-6 yardas que se para y una ruta al flat al lado.</p></div>
+  </div>
+
+  <h2 id="carreras">Tipos de carrera</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Inside zone</h3><p>Los linieros bloquean todos hacia el mismo lado y el running back busca el primer hueco por el centro. La carrera más común.</p></div>
+    <div class="card"><h3>Outside zone / stretch</h3><p>Igual, pero el RB corre hacia la banda esperando que se abra un hueco, y entonces corta hacia arriba.</p></div>
+    <div class="card"><h3>Power</h3><p>Un liniero (normalmente un guard) sale de su sitio y cruza para bloquear en el lado de la carrera: más bloqueadores en el punto de ataque.</p></div>
+    <div class="card"><h3>Counter</h3><p>El RB da un paso hacia un lado para engañar y corre hacia el contrario, con linieros cruzando para bloquear.</p></div>
+    <div class="card"><h3>Draw</h3><p>Parece un pase (el QB retrocede, los linieros protegen) y al final le da el balón al RB. Funciona contra defensas que salen a por el QB.</p></div>
+    <div class="card"><h3>Sweep / toss / jet</h3><p>Carreras hacia la banda. En el <i>toss</i> el QB lanza el balón hacia atrás al RB; en el <i>jet sweep</i> se lo da al receptor que viene en motion.</p></div>
+    <div class="card"><h3>QB sneak y "tush push"</h3><p>Para ganar una yarda: el QB se lanza hacia delante justo detrás del center. Los Eagles la convirtieron en un arma con el <i>tush push</i>, en el que los compañeros empujan al QB desde atrás.</p></div>
+    <div class="card"><h3>Option / read</h3><p>El QB lee a un defensor y decide si da el balón o corre él. El <i>zone read</i> se hizo famoso con QB rápidos como Lamar Jackson o Jalen Hurts.</p></div>
+    <div class="card"><h3>Victory formation</h3><p>No es una carrera de verdad: el QB se arrodilla para gastar tiempo al final de un partido ganado.</p></div>
+  </div>
+
+  <h2 id="defensa">Personnel defensivo</h2>
+  <p>La defensa responde al personnel del ataque. Se nombra según cuántos <b>defensive backs</b> (cornerbacks y safeties) saca:</p>
+  <div class="table-wrap"><table>
+    <tr><th>Nombre</th><th>Defensive backs</th><th>Cuándo</th></tr>
+    <tr><td><b>Base</b></td><td>4 (2 CB y 2 S)</td><td>La defensa "de serie", contra ataques con 2 TE o fullback. Hoy se usa en minoría de jugadas.</td></tr>
+    <tr><td><b>Nickel</b></td><td>5</td><td>La más usada: contra el personnel 11 (3 receptores). Sale un tercer cornerback, el <i>nickel back</i>, que defiende al receptor del slot. Se llama así porque un "nickel" es la moneda de 5 centavos.</td></tr>
+    <tr><td><b>Dime</b></td><td>6</td><td>Contra 4 o 5 receptores o en situaciones claras de pase (un dime son 10 centavos, dos nickels).</td></tr>
+    <tr><td><b>Quarter / Dollar</b></td><td>7</td><td>Para defender un pase largo desesperado al final de un partido.</td></tr>
+    <tr><td><b>Goal line</b></td><td>Pocos</td><td>Cerca de la propia end zone, contra carreras: muchos linieros y linebackers.</td></tr>
+  </table></div>
+  <p>Y según cuántos jugadores pone en la línea: <b>4-3</b> (4 linieros y 3 linebackers) o <b>3-4</b> (3 linieros y 4 linebackers, dos de ellos atacando desde los lados como EDGE). Los esquemas los tienes en <a href="posiciones.html#defensa">Posiciones</a>.</p>
+
+  <h2 id="coberturas">Coberturas</h2>
+  <p>Cómo defiende la defensa los pases. Hay dos grandes familias:</p>
+  <div class="grid g2">
+    <div class="card"><h3>Individual (man)</h3><p>Cada defensor sigue a un atacante concreto vaya donde vaya. Agresiva, pero si un atacante gana su duelo, está libre.</p></div>
+    <div class="card"><h3>Zona (zone)</h3><p>Cada defensor se encarga de una parte del campo y cubre a quien entre en ella. Más segura contra pases largos, pero deja huecos entre zonas.</p></div>
+  </div>
+  <p>Las coberturas se nombran con un número: <b>cuántos defensores cubren la parte profunda del campo</b>.</p>
+  <div class="grid g3" id="cov"></div>
+  <ul class="clean">
+    <li><b>Press</b>: el cornerback se pega al receptor en la línea y le empuja al arrancar (está permitido en las primeras 5 yardas) para descolocarle. Lo contrario es <b>off coverage</b>, dejando unas yardas de espacio.</li>
+    <li><b>Blitz</b>: mandar a por el QB a más de 4 jugadores. Si llegan, sack; si no, hay menos defensores cubriendo.</li>
+    <li><b>Zone blitz</b>: un linebacker o safety ataca al QB y un liniero retrocede a cubrir una zona, para confundir.</li>
+    <li><b>Disfrazar la cobertura</b>: las defensas modernas se colocan como si fueran a hacer una cobertura y cambian en el último momento. El QB tiene que descubrirlo antes del snap, o en el primer segundo después.</li>
+  </ul>
+  <p style="margin-top:30px"><a href="posiciones.html">← Posiciones</a> · <a href="enfrentamiento.html">Ver alineaciones reales en Enfrentamiento →</a></p>
+</main>
+
+
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  const R = '#e63946', B = '#2f5fd0';
+  const OLX = [102,126,150,174,198];
+  function svg(players, extra = '', h = 200, y0 = 0) {
+    let s = `<svg viewBox="0 ${y0} 300 ${h - y0}" role="img"><rect width="300" height="${h}" fill="#3c9a40"/>`;
+    for (let y = 20; y < h; y += 40) s += `<line x1="0" y1="${y}" x2="300" y2="${y}" stroke="#fff" stroke-opacity=".35"/>`;
+    s += `<line x1="0" y1="92" x2="300" y2="92" stroke="#5b8cff" stroke-width="3"/>` + extra;
+    players.forEach(([x,y,l,c]) => {
+      s += `<circle cx="${x}" cy="${y}" r="10" fill="${c||R}" stroke="#111" stroke-width="2"/>`;
+      if (l) s += `<text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="${l.length>2?7:8.5}" font-family="Archivo Black" fill="#fff">${l}</text>`;
+    });
+    return s + '</svg>';
+  }
+  const OL = OLX.map((x,i)=>[x,102,['T','G','C','G','T'][i]]);
+  const card = (t, txt, players, extra, h) => `<div class="card"><h3 style="font-size:1.1rem">${t}</h3><div class="diagram" style="padding:6px;margin:6px 0 10px;box-shadow:none">${h ? svg(players, extra, h) : svg(players, extra, 186, 76)}</div><p style="margin:0">${txt}</p></div>`;
+  const WRL = [20,102,'WR'], WRR = [280,106,'WR'], TE = [222,102,'TE'];
+
+  document.getElementById('fq').innerHTML = [
+    card('Bajo el center (under center)', 'El QB pegado al center, que le pasa el balón de mano a mano. Mejor para correr y para el play action, porque el QB puede esconder el balón.', [...OL, [150,122,'QB'], [150,162,'RB'], WRL, WRR, TE]),
+    card('Shotgun (escopeta)', 'El QB a unas 5 yardas del center, que le lanza el balón. Ve mejor el campo y tiene más tiempo para pasar. Es la formación más usada hoy.', [...OL, [150,150,'QB'], [178,150,'RB'], WRL, WRR, TE]),
+    card('Pistol', 'Un punto intermedio: el QB a unas 4 yardas y el RB justo detrás de él. Sirve para correr hacia cualquier lado sin delatar la jugada.', [...OL, [150,140,'QB'], [150,172,'RB'], WRL, WRR, TE])
+  ].join('');
+
+  document.getElementById('fb').innerHTML = [
+    card('Formación en I', 'QB, fullback y running back en fila, como una "I". Clásica para correr con potencia (personnel 21).', [...OL, [150,120,'QB'], [150,146,'FB'], [150,172,'RB'], WRL, WRR, TE]),
+    card('Singleback (ace)', 'Un solo running back detrás del QB. Muy versátil; suele ir con 2 TE o 3 WR.', [...OL, [150,120,'QB'], [150,158,'RB'], WRL, [246,106,'WR'], TE, [280,106,'TE']]),
+    card('Empty (vacío)', 'Nadie detrás del QB: cinco receptores repartidos. Todo pase, y el QB tiene que soltar el balón rápido.', [...OL, [150,150,'QB'], WRL, [48,108,'WR'], TE, [254,108,'WR'], [282,104,'RB']]),
+    card('Wildcat', 'Un running back (u otro jugador) recibe el snap directo y el QB se coloca de receptor o se va del campo. Una sorpresa ocasional.', [...OL, [150,148,'RB'], [20,102,'QB'], WRR, TE, [178,150,'WR']]),
+    card('Goal line / jumbo', 'Cerca de la end zone, con tight ends y linieros de más para empujar una yarda.', [...OL, [222,102,'TE'], [78,102,'TE'], [246,104,'TE'], [150,120,'QB'], [150,146,'FB'], [150,172,'RB']]),
+    card('Pistol con dos RB', 'Algunos equipos ponen un RB a cada lado del QB en shotgun ("split backs"), para leer opciones de carrera a ambos lados.', [...OL, [150,146,'QB'], [122,150,'RB'], [178,150,'RB'], WRL, WRR, TE])
+  ].join('');
+
+  document.getElementById('fr').innerHTML = [
+    card('Trips', 'Tres receptores en el mismo lado. Sobrecarga ese lado y obliga a la defensa a desplazarse.', [...OL, [150,150,'QB'], [122,150,'RB'], WRL, TE, [252,108,'WR'], [282,104,'WR']]),
+    card('Bunch', 'Tres receptores muy juntos, en triángulo. Al salir se cruzan y es difícil seguirlos en marcaje individual.', [...OL, [150,150,'QB'], [122,150,'RB'], WRL, [236,102,'WR'], [254,118,'TE'], [254,96,'WR']]),
+    card('Stack', 'Dos receptores uno detrás del otro. El defensor no sabe cuál de los dos va a ir hacia dentro y cuál hacia fuera.', [...OL, [150,150,'QB'], [178,150,'RB'], WRL, TE, [270,102,'WR'], [270,124,'WR']]),
+    card('2x2 / doble slot', 'Dos receptores en cada lado. Equilibrada: la defensa no sabe hacia dónde irá la jugada.', [...OL, [150,150,'QB'], [178,150,'RB'], WRL, [52,108,'WR'], [248,108,'TE'], WRR]),
+    card('3x1', 'Tres receptores a un lado y uno solo al otro. El receptor aislado (normalmente la estrella) suele quedarse en un uno contra uno.', [...OL, [150,150,'QB'], [122,150,'RB'], [20,102,'X'], TE, [252,108,'WR'], [282,104,'WR']]),
+    card('Motion', 'Un jugador se desplaza antes del snap (la flecha). Si un defensor le sigue, la defensa está en marcaje individual.', [...OL, [150,150,'QB'], [178,150,'RB'], WRL, TE, [282,106,'WR']], `<path d="M272 112 C230 130 170 128 120 118" stroke="#ffd23f" stroke-width="3" fill="none" stroke-dasharray="6 4" marker-end="url(#mA)"/><defs><marker id="mA" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#ffd23f"/></marker></defs>`)
+  ].join('');
+
+  // Árbol de rutas
+  const routes = [
+    ['1 Flat','M180,300 L180,282 L70,268','#ff9f1c'],
+    ['2 Slant','M180,300 L180,272 L270,212','#ff7aa8'],
+    ['3 Comeback','M180,300 L180,140 L140,165','#b69cff'],
+    ['4 Curl','M180,300 L180,160 L204,176','#5ce1e6'],
+    ['5 Out','M180,300 L180,206 L60,206','#ffd23f'],
+    ['6 Dig','M180,300 L180,188 L340,188','#b8f35c'],
+    ['7 Corner','M180,300 L180,178 L80,70','#ff4d4d'],
+    ['8 Post','M180,300 L180,178 L300,64','#ffffff'],
+    ['9 Go','M180,300 L180,30','#ffd23f']
+  ];
+  const lab = {'1 Flat':[64,262],'2 Slant':[278,232],'3 Comeback':[40,158],'4 Curl':[210,170],'5 Out':[20,200],'6 Dig':[344,184],'7 Corner':[46,62],'8 Post':[306,60],'9 Go':[188,28]};
+  let t = `<svg viewBox="0 0 420 330" role="img" aria-label="Árbol de rutas"><rect width="420" height="330" fill="#3c9a40"/>`;
+  for (let y = 30; y < 330; y += 40) t += `<line x1="0" y1="${y}" x2="420" y2="${y}" stroke="#fff" stroke-opacity=".35"/>`;
+  t += `<line x1="0" y1="300" x2="420" y2="300" stroke="#5b8cff" stroke-width="4"/><text x="414" y="318" text-anchor="end" font-family="Space Grotesk" font-weight="700" font-size="12" fill="#fff">← banda · centro del campo →</text>`;
+  routes.forEach(([n,d,c],i) => { t += `<path d="${d}" stroke="#111" stroke-width="6" fill="none" stroke-linejoin="round"/><path d="${d}" stroke="${c}" stroke-width="3.5" fill="none" stroke-linejoin="round" marker-end="url(#ar${i})"/><defs><marker id="ar${i}" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="8" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14z" fill="${c}" stroke="#111" stroke-width="1.2"/></marker></defs>`; });
+  routes.forEach(([n,,c]) => { const [x,y] = lab[n]; const w = n.length*7.4+10; t += `<rect x="${x-4}" y="${y-13}" width="${w}" height="18" rx="4" fill="#fff" stroke="#111" stroke-width="2"/><text x="${x+1}" y="${y+1}" font-family="Space Grotesk" font-weight="700" font-size="12" fill="#111">${n}</text>`; });
+  t += `<circle cx="180" cy="306" r="11" fill="${R}" stroke="#111" stroke-width="2"/><text x="180" y="310" text-anchor="middle" font-family="Archivo Black" font-size="8" fill="#fff">WR</text></svg>`;
+  document.getElementById('tree').innerHTML = t + '<p class="caption">Un receptor colocado en el lado izquierdo del campo: el centro del campo (donde está el QB) queda a su derecha.</p>';
+
+  // Coberturas: zonas profundas sombreadas
+  function cov(title, deep, under, txt, man) {
+    let ex = '';
+    const tot = deep.reduce((a,d)=>a+(Array.isArray(d)?d[1]:1),0); let x0 = 0; const cx = [];
+    deep.forEach(d => { const c = Array.isArray(d)?d[0]:d, w = 300*(Array.isArray(d)?d[1]:1)/tot; ex += `<rect x="${x0+2}" y="6" width="${w-4}" height="52" rx="6" fill="${c}" fill-opacity=".55" stroke="#111" stroke-width="1.5"/>`; cx.push(x0+w/2); x0 += w; });
+    (under||[]).forEach(([x,w]) => { ex += `<rect x="${x}" y="62" width="${w}" height="24" rx="5" fill="#fff" fill-opacity=".45" stroke="#111" stroke-width="1"/>`; });
+    if (man) ex += `<text x="150" y="80" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="11" fill="#111">debajo: marcaje individual</text>`;
+    const dots = cx.map(x=>[x,34,'',B]);
+    return card(title, txt, [...OL.map(p=>[p[0],p[1],'']), [150,128,'QB'], ...dots], ex, 140);
+  }
+  document.getElementById('cov').innerHTML = [
+    cov('Cover 0', [], null, 'Nadie atrás: todos en marcaje individual y el resto, al blitz. Todo o nada.', true),
+    cov('Cover 1', ['#5ce1e6'], null, 'Un safety solo en el fondo (el "centerfield") y todos los demás en individual. Muy común con defensas agresivas.', true),
+    cov('Cover 2', ['#ffd23f','#ff7aa8'], [[4,58],[64,56],[122,56],[180,56],[238,58]], 'Dos safeties se reparten el fondo por mitades y cinco defensores cubren zonas cortas. Su punto débil: el centro profundo, entre los dos safeties. La variante "Tampa 2" manda al linebacker del medio a tapar ese hueco.'),
+    cov('Cover 3', ['#b8f35c','#5ce1e6','#b69cff'], [[4,70],[78,70],[152,70],[226,70]], 'Tres defensores (dos cornerbacks y un safety) se reparten el fondo en tercios y cuatro cubren por debajo. La cobertura de zona más clásica: la "Legion of Boom" de Seattle la hizo famosa.'),
+    cov('Cover 4 (quarters)', ['#ffd23f','#ff9f1c','#ff7aa8','#5ce1e6'], [[20,84],[110,80],[196,84]], 'Cuatro defensores en el fondo, uno por cada cuarto. Casi imposible el pase largo, pero deja espacio por debajo. Muy usada en situaciones de pase largo.'),
+    cov('Cover 6', [['#b8f35c',2],['#ff9f1c',1],['#5ce1e6',1]], [[20,84],[110,80],[196,84]], 'Una mezcla: la mitad del campo en Cover 2 y la otra mitad en Cover 4, según dónde estén los receptores.')
+  ].join('');
+})();
+</script>
+</body>
+</html>
